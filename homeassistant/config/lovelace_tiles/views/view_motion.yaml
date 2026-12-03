@@ -34,18 +34,21 @@ sections:
 
       # Living Room Camera Sensor
       - type: tile
+        name: "סלון מצלמה"
         entity: binary_sensor.living_room_cell_motion_detection
         icon_tap_action:
           action: more-info
 
       # Guest Bathroom Mirror Sensor
       - type: tile
+        name: "אורחים מראה"
         entity: binary_sensor.guest_bathroom_mirror_motion_sensor_occupancy
         icon_tap_action:
           action: more-info
 
       # Guest Bathroom New Sensor
       - type: tile
+        name: "אורחים תקרה"
         entity: binary_sensor.guest_bathroom_new_motion_sensor_occupancy
         icon_tap_action:
           action: more-info
@@ -63,12 +66,14 @@ sections:
 
       # Kitchen Right
       - type: tile
+        name: "מטבח ימין"
         entity: binary_sensor.kitchen_right_motion_sensor_occupancy
         icon_tap_action:
           action: more-info
 
       # Kitchen Left
       - type: tile
+        name: "מטבח שמאל"
         entity: binary_sensor.kitchen_left_motion_sensor_occupancy
         icon_tap_action:
           action: more-info
@@ -87,12 +92,14 @@ sections:
 
       # Bathroom Right Sensor
       - type: tile
+        name: "רחצה ימין"
         entity: binary_sensor.bathroom_new_right_motion_sensor_occupancy
         icon_tap_action:
           action: more-info
 
       # Bathroom Left Sensor
       - type: tile
+        name: "רחצה שמאל"
         entity: binary_sensor.bathroom_new_left_motion_sensor_occupancy
         icon_tap_action:
           action: more-info
@@ -111,12 +118,14 @@ sections:
 
       # Parents Bathroom Left Sensor
       - type: tile
+        name: "רח' הור' שמאל"
         entity: binary_sensor.parents_bathroom_new_left_motion_sensor_occupancy
         icon_tap_action:
           action: more-info
 
       # Parents Bathroom Right Sensor
       - type: tile
+        name: "רחצה הור' ימין"
         entity: binary_sensor.parents_bathroom_new_right_motion_sensor_occupancy
         icon_tap_action:
           action: more-info
@@ -135,6 +144,7 @@ sections:
 
       # Basement Camera
       - type: tile
+        name: "מרתף מצלמה"
         entity: binary_sensor.basement_cell_motion_detection
         icon_tap_action:
           action: more-info

@@ -42,6 +42,7 @@ sections:
 
       # Hallway Light
       - type: tile
+        name: "מסדרון"
         entity: light.hallway_stairs
         tap_action:
           action: toggle
@@ -52,6 +53,7 @@ sections:
 
       # Stairs Light
       - type: tile
+        name: "מדרגות"
         entity: light.stairs_ground_floor
         tap_action:
           action: toggle
@@ -62,13 +64,14 @@ sections:
 
       # Switcher
       - type: custom:switcher-boiler-card
+        name: "דוד שמש"
         entity: switch.switcher_touch_d54f
         icon: ""
         icon_sensor: sensor.boiler_temperature
         color_thresholds: true
         cold_threshold: 35
         hot_threshold: 55
-        time_left: sensor.switcher_kis_remaining_time_alt
+        time_left: sensor.switcher_kis_remaining_time
         sensor_1: sensor.switcher_touch_d54f_current
         temp_resolution: 0
         grid_options:
@@ -107,6 +110,7 @@ sections:
       # Bathroom Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "חדר רחצה"
         entity: light.bathroom_ceiling
         #name: "[[[ return variables.ulm_bathroom; ]]]"
         variables:
@@ -118,6 +122,7 @@ sections:
       # Bathroom Mirror Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "רחצה מראה"
         entity: light.bathroom_mirror
         #name: "[[[ return variables.ulm_bathroom_mirror; ]]]"
         variables:
@@ -129,6 +134,7 @@ sections:
       # Laundry Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "כביסה"
         entity: light.laundry
         #name: "[[[ return variables.ulm_laundry; ]]]"
         variables:
@@ -144,6 +150,7 @@ sections:
         variables:
           ulm_card_heater_consumption_sensor: sensor.bathroom_heater_power
           ulm_card_heater_counter_sensor: sensor.bathroom_heater_time_left
+        name: "חדר רחצה"
         entity: switch.bathroom_heater
         #name: "[[[ return variables.ulm_bathroom; ]]]"
         layout_options:
@@ -182,12 +189,14 @@ sections:
 
       # Bathroom Right Sensor
       - type: tile
+        name: "רחצה ימין"
         entity: binary_sensor.bathroom_new_right_motion_sensor_occupancy
         icon_tap_action:
           action: more-info
 
       # Bathroom Left Sensor
       - type: tile
+        name: "רחצה שמאל"
         entity: binary_sensor.bathroom_new_left_motion_sensor_occupancy
         icon_tap_action:
           action: more-info

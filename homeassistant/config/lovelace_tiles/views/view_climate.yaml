@@ -70,7 +70,7 @@ sections:
         variables:
           ulm_card_ac_entity: climate.living_room
           ulm_card_ac_curr_temp_sensor: sensor.living_room_temperature_sensor_temperature
-          #x_ulm_card_ac_name: "[[[ return variables.ulm_living_room; ]]]"
+          x_ulm_card_ac_name: "[[[ return variables.ulm_living_room; ]]]"
         layout_options:
           grid_columns: 2
           grid_rows: 2
@@ -81,7 +81,7 @@ sections:
         variables:
           ulm_card_ac_entity: climate.bedroom
           ulm_card_ac_curr_temp_sensor: sensor.bedroom_temperature_sensor_temperature
-          #x_ulm_card_ac_name: "[[[ return variables.ulm_bedroom; ]]]"
+          x_ulm_card_ac_name: "[[[ return variables.ulm_bedroom; ]]]"
         layout_options:
           grid_columns: 2
           grid_rows: 2
@@ -92,7 +92,7 @@ sections:
         variables:
           ulm_card_ac_entity: climate.ronen
           ulm_card_ac_curr_temp_sensor: sensor.ronen_room_temperature_sensor_temperature
-          #x_ulm_card_ac_name: "[[[ return variables.ulm_ronen; ]]]"
+          x_ulm_card_ac_name: "[[[ return variables.ulm_ronen; ]]]"
         layout_options:
           grid_columns: 2
           grid_rows: 2
@@ -103,7 +103,7 @@ sections:
         variables:
           ulm_card_ac_entity: climate.kfir
           ulm_card_ac_curr_temp_sensor: sensor.kfir_room_temperature_sensor_temperature
-          #x_ulm_card_ac_name: "[[[ return variables.ulm_kfir; ]]]"
+          x_ulm_card_ac_name: "[[[ return variables.ulm_kfir; ]]]"
         layout_options:
           grid_columns: 2
           grid_rows: 2
@@ -114,7 +114,7 @@ sections:
         variables:
           ulm_card_ac_entity: climate.basement
           ulm_card_ac_curr_temp_sensor: sensor.basement_temperature_sensor_temperature
-          #x_ulm_card_ac_name: "[[[ return variables.ulm_basement; ]]]"
+          x_ulm_card_ac_name: "[[[ return variables.ulm_basement; ]]]"
         layout_options:
           grid_columns: 2
           grid_rows: 2
@@ -208,13 +208,14 @@ sections:
 
       # Switcher
       - type: custom:switcher-boiler-card
+        name: "דוד שמש"
         entity: switch.switcher_touch_d54f
         icon: ""
         icon_sensor: sensor.boiler_temperature
         color_thresholds: true
         cold_threshold: 35
         hot_threshold: 55
-        time_left: sensor.switcher_kis_remaining_time_alt
+        time_left: sensor.switcher_kis_remaining_time
         sensor_1: sensor.switcher_touch_d54f_current
         temp_resolution: 0
         grid_options:
@@ -228,6 +229,7 @@ sections:
         variables:
           ulm_card_heater_consumption_sensor: sensor.bathroom_heater_power
           ulm_card_heater_counter_sensor: sensor.bathroom_heater_time_left
+        name: "חדר רחצה"
         entity: switch.bathroom_heater
         #name: "[[[ return variables.ulm_bathroom; ]]]"
         layout_options:
@@ -241,6 +243,7 @@ sections:
         variables:
           ulm_card_heater_consumption_sensor: sensor.parents_bathroom_heater_power
           ulm_card_heater_counter_sensor: sensor.parents_bathroom_heater_time_left
+        name: "רחצה הורים"
         entity: switch.parents_bathroom_heater
         #name: "[[[ return variables.ulm_parents_bathroom; ]]]"
         layout_options:
@@ -304,35 +307,42 @@ sections:
 
       # Living Room Temperature
       - type: sensor
+        name: "סלון"
         entity: sensor.living_room_temperature_sensor_temperature
         graph: line
 
       # Kitchen Temperature
       - type: sensor
+        name: "מטבח"
         entity: sensor.kitchen_temperature_sensor_temperature
         graph: line
 
       # Bedroom Temperature
       - type: sensor
+        name: "הורים"
         entity: sensor.bedroom_temperature_sensor_temperature
         graph: line
 
       # Ronen Room Temperature
       - type: sensor
+        name: "רונן"
         entity: sensor.ronen_room_temperature_sensor_temperature
         graph: line
 
       # Kfir Room Temperature
       - type: sensor
+        name: "כפיר"
         entity: sensor.kfir_room_temperature_sensor_temperature
         graph: line
 
       # Basement Temperature
       - type: sensor
+        name: "מרתף"
         entity: sensor.basement_temperature_sensor_temperature
         graph: line
 
       # Work Room Temperature
       - type: sensor
+        name: "חדר עבודה"
         entity: sensor.work_room_temperature_sensor_temperature
         graph: line

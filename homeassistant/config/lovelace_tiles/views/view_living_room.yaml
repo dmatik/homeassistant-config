@@ -65,6 +65,7 @@ sections:
 
       # Living Room Light
       - type: tile
+        name: "סלון"
         entity: light.living_room
         tap_action:
           action: toggle
@@ -86,6 +87,7 @@ sections:
           
       # Dining Light
       - type: tile
+        name: "פינת אוכל"
         entity: light.dining
         tap_action:
           action: toggle
@@ -96,6 +98,7 @@ sections:
 
       # Back Yard Cover
       - type: tile
+        name: "גינה"
         entity: cover.back_yard
         icon_tap_action:
           action: more-info
@@ -106,6 +109,7 @@ sections:
 
       # Living Room Window Cover
       - type: tile
+        name: "חלון סלון"
         entity: cover.living_room_window
         icon_tap_action:
           action: more-info
@@ -116,6 +120,7 @@ sections:
 
       # TV Wall Light
       - type: tile
+        name: "קיר טלוויזיה"
         entity: light.living_room_tv_wall
         tap_action:
           action: toggle
@@ -126,6 +131,7 @@ sections:
 
       # Stairs Light
       - type: tile
+        name: "מדרגות"
         entity: light.stairs_ground_floor
         tap_action:
           action: toggle
@@ -136,6 +142,7 @@ sections:
         
       # Back Yard Light
       - type: tile
+        name: "גינה"
         entity: light.back_yard
         tap_action:
           action: toggle
@@ -146,12 +153,14 @@ sections:
 
       # Living Room TV
       - type: tile
+        name: "טלויזיה סלון"
         entity: media_player.lg_webos_tv_oled77cs6la
         icon_tap_action:
           action: more-info
 
       # Apple TV Living Room
       - type: tile
+        name: "Apple TV סלון"
         entity: media_player.apple_tv_living_room
         icon_tap_action:
           action: more-info
@@ -168,6 +177,7 @@ sections:
 
       # Living Room Camera Sensor
       - type: tile
+        name: "סלון מצלמה"
         entity: binary_sensor.living_room_cell_motion_detection
         icon_tap_action:
           action: more-info
@@ -183,22 +193,23 @@ sections:
       # Ulanzi Clock
       - type: 'custom:button-card'
         template: card_ulanzi_clock
-        entity: light.ulanzi_living_room_matrix
+        name: "Ulanzi Clock"
+        entity: light.slvn_ulanzi_living_room_matrix
         variables:
-          ulm_card_ulanzi_clock_entity: 'light.ulanzi_living_room_matrix'
+          ulm_card_ulanzi_clock_entity: 'light.slvn_ulanzi_living_room_matrix'
           ulm_card_ulanzi_clock_name: 'Ulanzi Clock'
           ulm_card_ulanzi_clock_title: 'Living Room Ulanzi Clock'
-          ulm_card_ulanzi_clock_current_app: 'sensor.ulanzi_living_room_current_app'
-          ulm_card_ulanzi_clock_version: 'sensor.ulanzi_living_room_version'
-          ulm_card_ulanzi_clock_battery: 'sensor.ulanzi_living_room_battery'
-          ulm_card_ulanzi_clock_temperature: 'sensor.ulanzi_living_room_temperature'
-          ulm_card_ulanzi_clock_wifi_strength: 'sensor.ulanzi_living_room_wifi_strength'
-          ulm_card_ulanzi_clock_next_app: 'button.ulanzi_living_room_next_app'
-          ulm_card_ulanzi_clock_previous_app: 'button.ulanzi_living_room_previous_app'
-          ulm_card_ulanzi_clock_transition: 'switch.ulanzi_living_room_transition'
-          ulm_card_ulanzi_clock_indicator_1: 'light.ulanzi_living_room_indicator_1'
-          ulm_card_ulanzi_clock_indicator_2: 'light.ulanzi_living_room_indicator_2'
-          ulm_card_ulanzi_clock_dismiss_notification: 'button.ulanzi_living_room_dismiss_notification'
+          ulm_card_ulanzi_clock_current_app: 'sensor.slvn_ulanzi_living_room_current_app'
+          ulm_card_ulanzi_clock_version: 'sensor.slvn_ulanzi_living_room_version'
+          ulm_card_ulanzi_clock_battery: 'sensor.slvn_ulanzi_living_room_battery'
+          ulm_card_ulanzi_clock_temperature: 'sensor.slvn_ulanzi_living_room_temperature'
+          ulm_card_ulanzi_clock_wifi_strength: 'sensor.slvn_ulanzi_living_room_wifi_strength'
+          ulm_card_ulanzi_clock_next_app: 'button.slvn_ulanzi_living_room_next_app'
+          ulm_card_ulanzi_clock_previous_app: 'button.slvn_ulanzi_living_room_previous_app'
+          ulm_card_ulanzi_clock_transition: 'switch.slvn_ulanzi_living_room_transition'
+          ulm_card_ulanzi_clock_indicator_1: 'light.slvn_ulanzi_living_room_indicator_1'
+          ulm_card_ulanzi_clock_indicator_2: 'light.slvn_ulanzi_living_room_indicator_2'
+          ulm_card_ulanzi_clock_dismiss_notification: 'button.slvn_ulanzi_living_room_dismiss_notification'
         layout_options:
           grid_columns: 2
           grid_rows: 1          
@@ -217,6 +228,7 @@ sections:
 
       # Entrance Light
       - type: tile
+        name: "כניסה"
         entity: light.entrance
         tap_action:
           action: toggle
@@ -227,6 +239,7 @@ sections:
 
       # Front Yard Light
       - type: tile
+        name: "גינה קדמית"
         entity: light.front_yard
         tap_action:
           action: toggle
@@ -237,6 +250,7 @@ sections:
 
       # Entrance Window Cover
       - type: tile
+        name: "חלון כניסה"
         entity: cover.entrance_window
         icon_tap_action:
           action: more-info
@@ -270,12 +284,14 @@ sections:
 
       # Guest Bathroom Mirror Sensor
       - type: tile
+        name: "אורחים מראה"
         entity: binary_sensor.guest_bathroom_mirror_motion_sensor_occupancy
         icon_tap_action:
           action: more-info
 
       # Guest Bathroom New Sensor
       - type: tile
+        name: "אורחים תקרה"
         entity: binary_sensor.guest_bathroom_new_motion_sensor_occupancy
         icon_tap_action:
           action: more-info

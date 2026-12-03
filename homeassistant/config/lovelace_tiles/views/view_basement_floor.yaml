@@ -161,6 +161,7 @@ sections:
 
       # Basement Light
       - type: tile
+        name: "מרתף ראשי"
         entity: light.basement
         tap_action:
           action: toggle
@@ -182,6 +183,7 @@ sections:
       # Groot PC
       - type: "custom:button-card"
         template: card_pc
+        name: "מחשב מרתף"
         entity: switch.groot_hass_agent
         variables:
           ulm_card_pc_memoryusage: "sensor.groot_memoryusage"
@@ -198,12 +200,14 @@ sections:
 
       # Basement TV
       - type: tile
+        name: "טלויזה מרתף"
         entity: media_player.basement_tv
         icon_tap_action:
           action: more-info
 
       # Apple TV Basement
       - type: tile
+        name: "Apple TV מרתף"
         entity: media_player.apple_tv_basement
         icon_tap_action:
           action: more-info
@@ -256,6 +260,7 @@ sections:
 
       # Work Room Light
       - type: tile
+        name: "חדר עבודה"
         entity: light.work_room
         tap_action:
           action: toggle
@@ -267,6 +272,7 @@ sections:
       # Dimka PC
       - type: "custom:button-card"
         template: card_pc
+        name: "מחשב ממ״ד"
         entity: switch.dimka_hass_agent
         variables:
           ulm_card_pc_memoryusage: "sensor.dimka_memoryusage"
@@ -284,6 +290,7 @@ sections:
       # Printer
       - type: "custom:button-card"
         template: card_printer
+        name: "מדפסת"
         entity: sensor.dcp_j1200w_status
         variables:
           ulm_card_printer_black_ink_remaining: "sensor.dcp_j1200w_black_ink_remaining"

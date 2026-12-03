@@ -46,6 +46,7 @@ sections:
     cards:
       # Basement Light
       - type: tile
+        name: "מרתף ראשי"
         entity: light.basement
         tap_action:
           action: toggle
@@ -56,6 +57,7 @@ sections:
 
       # Stairs Light
       - type: tile
+        name: "מדרגות"
         entity: light.stairs_ground_floor
         tap_action:
           action: toggle
@@ -66,6 +68,7 @@ sections:
 
       # Basement 2 Light
       - type: tile
+        name: "מרתף אחסון"
         entity: light.basement_2_light_1
         tap_action:
           action: toggle
@@ -76,6 +79,7 @@ sections:
 
       # Basement 3 Light
       - type: tile
+        name: "מרתף מחשב"
         entity: light.basement_2_light_2
         tap_action:
           action: toggle
@@ -86,6 +90,7 @@ sections:
 
       # Basement Toys Light
       - type: tile
+        name: "מרתף צעצועים"
         entity: light.basement_toys
         tap_action:
           action: toggle
@@ -96,12 +101,14 @@ sections:
 
       # Basement TV
       - type: tile
+        name: "טלויזה מרתף"
         entity: media_player.basement_tv
         icon_tap_action:
           action: more-info
 
       # Apple TV Basement
       - type: tile
+        name: "Apple TV מרתף"
         entity: media_player.apple_tv_basement
         icon_tap_action:
           action: more-info
@@ -112,7 +119,7 @@ sections:
         variables:
           ulm_card_ac_entity: climate.basement
           ulm_card_ac_curr_temp_sensor: sensor.basement_temperature_sensor_temperature
-          #x_ulm_card_ac_name: "[[[ return variables.ulm_basement; ]]]"
+          x_ulm_card_ac_name: "[[[ return variables.ulm_basement; ]]]"
         layout_options:
           grid_columns: 2
           grid_rows: 2
@@ -120,6 +127,7 @@ sections:
       # Groot PC
       - type: "custom:button-card"
         template: card_pc
+        name: "מחשב מרתף"
         entity: switch.groot_hass_agent
         variables:
           #x_ulm_card_pc_name: "[[[ return variables.ulm_groot_pc; ]]]"
@@ -137,6 +145,31 @@ sections:
 
       # Basement Camera
       - type: tile
+        name: "מרתף מצלמה"
         entity: binary_sensor.basement_cell_motion_detection
         icon_tap_action:
           action: more-info
+
+      # Ulanzi Clock
+      - type: 'custom:button-card'
+        template: card_ulanzi_clock
+        name: "Ulanzi Clock"
+        entity: light.mrtp_ulanzi_basement_matrix
+        variables:
+          ulm_card_ulanzi_clock_entity: 'light.mrtp_ulanzi_basement_matrix'
+          ulm_card_ulanzi_clock_name: 'Ulanzi Clock'
+          ulm_card_ulanzi_clock_title: 'Basement Ulanzi Clock'
+          ulm_card_ulanzi_clock_current_app: 'sensor.mrtp_ulanzi_basement_current_app'
+          ulm_card_ulanzi_clock_version: 'sensor.mrtp_ulanzi_basement_version'
+          ulm_card_ulanzi_clock_battery: 'sensor.mrtp_ulanzi_basement_battery'
+          ulm_card_ulanzi_clock_temperature: 'sensor.mrtp_ulanzi_basement_temperature'
+          ulm_card_ulanzi_clock_wifi_strength: 'sensor.mrtp_ulanzi_basement_wifi_strength'
+          ulm_card_ulanzi_clock_next_app: 'button.mrtp_ulanzi_basement_next_app'
+          ulm_card_ulanzi_clock_previous_app: 'button.mrtp_ulanzi_basement_previous_app'
+          ulm_card_ulanzi_clock_transition: 'switch.mrtp_ulanzi_basement_transition'
+          ulm_card_ulanzi_clock_indicator_1: 'light.mrtp_ulanzi_basement_indicator_1'
+          ulm_card_ulanzi_clock_indicator_2: 'light.mrtp_ulanzi_basement_indicator_2'
+          ulm_card_ulanzi_clock_dismiss_notification: 'button.mrtp_ulanzi_basement_dismiss_notification'
+        layout_options:
+          grid_columns: 2
+          grid_rows: 1

@@ -41,6 +41,7 @@ sections:
     cards:
       # Kfir Room Light
       - type: tile
+        name: "כפיר"
         entity: light.kfir_room
         tap_action:
           action: toggle
@@ -51,6 +52,7 @@ sections:
 
       # Kfir Led Strip
       - type: tile
+        name: "פס לד כפיר"
         entity: light.kfir_led_strip
         tap_action:
           action: toggle
@@ -65,13 +67,14 @@ sections:
         variables:
           ulm_card_ac_entity: climate.kfir
           ulm_card_ac_curr_temp_sensor: sensor.kfir_room_temperature_sensor_temperature
-          #x_ulm_card_ac_name: "[[[ return variables.ulm_kfir; ]]]"
+          x_ulm_card_ac_name: "[[[ return variables.ulm_kfir; ]]]"
         layout_options:
           grid_columns: 2
           grid_rows: 2
 
       # Kfir Room Cover
       - type: tile
+        name: "כפיר"
         entity: cover.kfir_room
         icon_tap_action:
           action: more-info
@@ -80,18 +83,21 @@ sections:
 
       # Kfir TV
       - type: tile
+        name: "טלויזיה כפיר"
         entity: media_player.lg_tv_kfir
         icon_tap_action:
           action: more-info
 
       # Apple TV Kfir
       - type: tile
+        name: "Apple TV כפיר"
         entity: media_player.apple_tv_kfir
         icon_tap_action:
           action: more-info
 
       # Switcher
       - type: custom:switcher-boiler-card
+        name: "דוד שמש"
         entity: switch.switcher_touch_d54f
         icon: ""
         icon_sensor: sensor.boiler_temperature

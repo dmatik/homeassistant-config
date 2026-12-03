@@ -300,17 +300,6 @@
       broadcast_port: 9
       mac: C0:48:E6:4D:38:15
   mode: single
-- id: '1682970537081'
-  alias: Ulanzi Weather App
-  description: ''
-  use_blueprint:
-    path: smarthomejunkie/awtrix_weather_app.yaml
-    input:
-      text_case: '0'
-      awtrix_display: 4bd011f1c6a57a8506899e7fce7ab920
-      toggle_helper: input_boolean.ulanzi_weather
-      my_sensor: weather.met_home
-      show_windspeed: false
 - id: '1689144825201'
   alias: Night Lights
   description: ''

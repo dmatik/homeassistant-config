@@ -115,6 +115,7 @@ cards:
 
                       # Bedside Dima Bulb
                       - type: 'custom:button-card'
+                        name: "דימה"
                         entity: light.bedside_dima_bulb
                         template: card_tasmota
                         variables:
@@ -129,6 +130,7 @@ cards:
 
                       # Bedside Galit Bulb
                       - type: 'custom:button-card'
+                        name: "גלית"
                         entity: light.bedside_galit_bulb
                         template: card_tasmota
                         variables:
@@ -143,6 +145,7 @@ cards:
 
                       # Kitchen Led Strip
                       - type: 'custom:button-card'
+                        name: "פס לד מטבח"
                         entity: light.kitchen_led_strip
                         template: card_tasmota
                         variables:
@@ -157,6 +160,7 @@ cards:
 
                       # Ronen Led Strip
                       - type: 'custom:button-card'
+                        name: "פס לד רונן"
                         entity: light.ronen_led_strip
                         template: card_tasmota
                         variables:
@@ -171,6 +175,7 @@ cards:
 
                       # Kfir Led Strip
                       - type: 'custom:button-card'
+                        name: "פס לד כפיר"
                         entity: light.kfir_led_strip
                         template: card_tasmota
                         variables:

@@ -30,12 +30,14 @@ sections:
     cards:
       # Living Room TV
       - type: tile
+        name: "טלויזיה סלון"
         entity: media_player.lg_webos_tv_oled77cs6la
         icon_tap_action:
           action: more-info
 
       # Apple TV Living Room
       - type: tile
+        name: "Apple TV סלון"
         entity: media_player.apple_tv_living_room
         icon_tap_action:
           action: more-info
@@ -51,12 +53,14 @@ sections:
     cards:
       # Kfir TV
       - type: tile
+        name: "טלויזיה כפיר"
         entity: media_player.lg_tv_kfir
         icon_tap_action:
           action: more-info
 
       # Apple TV Kfir
       - type: tile
+        name: "Apple TV כפיר"
         entity: media_player.apple_tv_kfir
         icon_tap_action:
           action: more-info
@@ -72,12 +76,14 @@ sections:
     cards:
       # Basement TV
       - type: tile
+        name: "טלויזה מרתף"
         entity: media_player.basement_tv
         icon_tap_action:
           action: more-info
 
       # Apple TV Basement
       - type: tile
+        name: "Apple TV מרתף"
         entity: media_player.apple_tv_basement
         icon_tap_action:
           action: more-info
@@ -85,6 +91,7 @@ sections:
       # Groot PC
       - type: "custom:button-card"
         template: card_pc
+        name: "מחשב מרתף"
         entity: switch.groot_hass_agent
         variables:
           #x_ulm_card_pc_name: "[[[ return variables.ulm_groot_pc; ]]]"
@@ -112,6 +119,7 @@ sections:
       # Dimka PC
       - type: "custom:button-card"
         template: card_pc
+        name: "מחשב ממ״ד"
         entity: switch.dimka_hass_agent
         variables:
           #x_ulm_card_pc_name: "[[[ return variables.ulm_dimka_pc; ]]]"

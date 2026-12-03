@@ -34,6 +34,7 @@ sections:
 
       # Living Room Light
       - type: tile
+        name: "סלון"
         entity: light.living_room
         tap_action:
           action: toggle
@@ -44,6 +45,7 @@ sections:
 
       # Dining Light
       - type: tile
+        name: "פינת אוכל"
         entity: light.dining
         tap_action:
           action: toggle
@@ -54,6 +56,7 @@ sections:
 
       # TV Wall Light
       - type: tile
+        name: "קיר טלוויזיה"
         entity: light.living_room_tv_wall
         tap_action:
           action: toggle
@@ -64,6 +67,7 @@ sections:
 
       # Stairs Light
       - type: tile
+        name: "מדרגות"
         entity: light.stairs_ground_floor
         tap_action:
           action: toggle
@@ -74,6 +78,7 @@ sections:
 
       # Entrance Light
       - type: tile
+        name: "כניסה"
         entity: light.entrance
         tap_action:
           action: toggle
@@ -85,6 +90,7 @@ sections:
       # Guests Bathroom Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "שירותי אורחים"
         entity: light.guests_bathroom
         #name: "[[[ return variables.ulm_guest_bathroom; ]]]"
         variables:
@@ -95,6 +101,7 @@ sections:
 
       # Front Yard Light
       - type: tile
+        name: "גינה קדמית"
         entity: light.front_yard
         tap_action:
           action: toggle
@@ -105,6 +112,7 @@ sections:
 
       # Back Yard Light
       - type: tile
+        name: "גינה"
         entity: light.back_yard
         tap_action:
           action: toggle
@@ -127,6 +135,7 @@ sections:
 
       # Kitchen Light
       - type: tile
+        name: "מטבח"
         entity: light.kitchen
         tap_action:
           action: toggle
@@ -151,6 +160,7 @@ sections:
 
       # Kitchen Bar Light
       - type: tile
+        name: "בר מטבח"
         entity: light.kitchen_bar
         tap_action:
           action: toggle
@@ -173,6 +183,7 @@ sections:
 
       # Hallway Light
       - type: tile
+        name: "מסדרון"
         entity: light.hallway_stairs
         tap_action:
           action: toggle
@@ -184,6 +195,7 @@ sections:
       # Bathroom Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "חדר רחצה"
         entity: light.bathroom_ceiling
         #name: "[[[ return variables.ulm_bathroom; ]]]"
         variables:
@@ -195,6 +207,7 @@ sections:
       # Bathroom Mirror Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "רחצה מראה"
         entity: light.bathroom_mirror
         #name: "[[[ return variables.ulm_bathroom_mirror; ]]]"
         variables:
@@ -206,6 +219,7 @@ sections:
       # Laundry Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "כביסה"
         entity: light.laundry
         #name: "[[[ return variables.ulm_laundry; ]]]"
         variables:
@@ -228,6 +242,7 @@ sections:
 
       # Bedroom Light
       - type: tile
+        name: "הורים"
         entity: light.bedroom
         tap_action:
           action: toggle
@@ -238,6 +253,7 @@ sections:
 
       # Bedroom Balcony Light
       - type: tile
+        name: "הורים מרפסת"
         entity: light.bedroom_balcony
         tap_action:
           action: toggle
@@ -248,6 +264,7 @@ sections:
 
       # Bedside Dima Light
       - type: tile
+        name: "דימה"
         entity: light.bedside_dima_bulb
         tap_action:
           action: toggle
@@ -258,6 +275,7 @@ sections:
 
       # Bedside Galit Light
       - type: tile
+        name: "גלית"
         entity: light.bedside_galit_bulb
         tap_action:
           action: toggle
@@ -269,6 +287,7 @@ sections:
       # Parents Bathroom Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "רחצה הורים"
         entity: light.parents_bathroom_ceiling
         #name: "[[[ return variables.ulm_parents_bathroom; ]]]"
         variables:
@@ -280,6 +299,7 @@ sections:
       # Parents Bathroom Mirror Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "רחצה הורים מראה"
         entity: light.parents_bathroom_mirror
         #name: "[[[ return variables.ulm_parents_bathroom_mirror; ]]]"
         variables:
@@ -302,6 +322,7 @@ sections:
 
       # Ronen Room Light
       - type: tile
+        name: "רונן"
         entity: light.ronen_room
         tap_action:
           action: toggle
@@ -312,6 +333,7 @@ sections:
 
       # Ronen Led Strip
       - type: tile
+        name: "פס לד רונן"
         entity: light.ronen_led_strip
         tap_action:
           action: toggle
@@ -334,6 +356,7 @@ sections:
 
       # Kfir Room Light
       - type: tile
+        name: "כפיר"
         entity: light.kfir_room
         tap_action:
           action: toggle
@@ -344,6 +367,7 @@ sections:
 
       # Kfir Led Strip
       - type: tile
+        name: "פס לד כפיר"
         entity: light.kfir_led_strip
         tap_action:
           action: toggle
@@ -366,6 +390,7 @@ sections:
 
       # Basement Light
       - type: tile
+        name: "מרתף ראשי"
         entity: light.basement
         tap_action:
           action: toggle
@@ -376,6 +401,7 @@ sections:
 
       # Basement 2 Light
       - type: tile
+        name: "מרתף אחסון"
         entity: light.basement_2_light_1
         tap_action:
           action: toggle
@@ -386,6 +412,7 @@ sections:
 
       # Basement 3 Light
       - type: tile
+        name: "מרתף מחשב"
         entity: light.basement_2_light_2
         tap_action:
           action: toggle
@@ -396,6 +423,7 @@ sections:
 
       # Basement Toys Light
       - type: tile
+        name: "מרתף צעצועים"
         entity: light.basement_toys
         tap_action:
           action: toggle
@@ -418,6 +446,7 @@ sections:
 
       # Work Room Light
       - type: tile
+        name: "חדר עבודה"
         entity: light.work_room
         tap_action:
           action: toggle

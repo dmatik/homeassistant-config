@@ -40,29 +40,28 @@
           actions:
             - action: "SWITCHER_BOILER_OFF"
               title: "Off"
+    # - service: mqtt.publish
+    #   data:
+    #     qos: 0
+    #     retain: false
+    #     topic: "ulanzi_living_room/cmd/notify"
+    #     payload: |-
+    #       {   
+    #         "text": "ON until {{ states('sensor.switcher_kis_auto_off_time') }}",
+    #         "icon": "boiler",
+    #         "textCase": "inherit",
+    #         "iconMode": "push",
+    #         "hold": false,
+    #         "durationMs": 15000
+    #       }
     - service: mqtt.publish
       data:
         qos: 0
         retain: false
-        topic: "ulanzi_living_room/notify"
+        topic: "ulanzi_living_room/cmd/indicators/1"
         payload: |-
           {   
-            "text": "ON until {{ states('sensor.switcher_kis_auto_off_time') }}",
-            "icon": "48802",
-            "textCase": "0",
-            "pushIcon": "2",              
-            "hold": false,
-            "duration": "15"
-          }
-    - service: mqtt.publish
-      data:
-        qos: 0
-        retain: false
-        topic: "ulanzi_living_room/indicator1"
-        payload: |-
-          {   
-            "color": [255,0,0],
-            "blink": false
+            "color": "#9D2A2A"
           }
 
 ############################################################################
@@ -120,29 +119,28 @@
               title: "On 30 min"
             - action: "SWITCHER_BOILER_ON_60"
               title: "On 60 min"
+    # - service: mqtt.publish
+    #   data:
+    #     qos: 0
+    #     retain: false
+    #     topic: "ulanzi_living_room/cmd/notify"
+    #     payload: |-
+    #       {   
+    #         "text": "OFF",
+    #         "icon": "boiler",
+    #         "textCase": "inherit",
+    #         "iconMode": "push",
+    #         "hold": false,
+    #         "durationMs": 15000
+    #       }
     - service: mqtt.publish
       data:
         qos: 0
         retain: false
-        topic: "ulanzi_living_room/notify"
+        topic: "ulanzi_living_room/cmd/indicators/1"
         payload: |-
           {   
-            "text": "OFF",
-            "icon": "48802",
-            "textCase": "0",
-            "pushIcon": "2",              
-            "hold": false,
-            "duration": "15"
-          }
-    - service: mqtt.publish
-      data:
-        qos: 0
-        retain: false
-        topic: "ulanzi_living_room/indicator1"
-        payload: |-
-          {   
-            "color": [0,0,0],
-            "blink": false
+            "color": "#000000"
           }
 
 

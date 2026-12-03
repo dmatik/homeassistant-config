@@ -148,6 +148,7 @@ sections:
 
       # Living Room Light
       - type: tile
+        name: "סלון"
         entity: light.living_room
         tap_action:
           action: toggle
@@ -158,6 +159,7 @@ sections:
 
       # Dining Light
       - type: tile
+        name: "פינת אוכל"
         entity: light.dining
         tap_action:
           action: toggle
@@ -168,6 +170,7 @@ sections:
 
       # TV Wall Light
       - type: tile
+        name: "קיר טלוויזיה"
         entity: light.living_room_tv_wall
         tap_action:
           action: toggle
@@ -188,12 +191,14 @@ sections:
 
       # Back Yard Cover
       - type: tile
+        name: "גינה"
         entity: cover.back_yard
         # features:
         #   - type: "cover-open-close"
 
       # Back Yard Light
       - type: tile
+        name: "גינה"
         entity: light.back_yard
         tap_action:
           action: toggle
@@ -228,12 +233,14 @@ sections:
 
       # Kitchen Cover
       - type: tile
+        name: "מטבח"
         entity: cover.kitchen
         # features:
         #   - type: "cover-open-close" 
 
       # Kitchen Light
       - type: tile
+        name: "מטבח"
         entity: light.kitchen
         tap_action:
           action: toggle
@@ -244,6 +251,7 @@ sections:
 
       # Kitchen Bar Light
       - type: tile
+        name: "בר מטבח"
         entity: light.kitchen_bar
         tap_action:
           action: toggle
@@ -297,6 +305,7 @@ sections:
       # Bathroom Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "חדר רחצה"
         entity: light.bathroom_ceiling
         #name: "[[[ return variables.ulm_bathroom; ]]]"
         variables:
@@ -312,6 +321,7 @@ sections:
         variables:
           ulm_card_heater_consumption_sensor: sensor.bathroom_heater_power
           ulm_card_heater_counter_sensor: sensor.bathroom_heater_time_left
+        name: "חדר רחצה"
         entity: switch.bathroom_heater
         #name: "[[[ return variables.ulm_bathroom; ]]]"
         layout_options:
@@ -332,6 +342,7 @@ sections:
 
       # Bedroom Light
       - type: tile
+        name: "הורים"
         entity: light.bedroom
         tap_action:
           action: toggle
@@ -343,6 +354,7 @@ sections:
       # Parents Bathroom Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "רחצה הורים"
         entity: light.parents_bathroom_ceiling
         variables:
           ulm_card_light_counter_sensor: "sensor.parents_bathroom_light_time_left"
@@ -362,6 +374,7 @@ sections:
 
       # Bedside Dima Light
       - type: tile
+        name: "דימה"
         entity: light.bedside_dima_bulb
         tap_action:
           action: toggle
@@ -372,6 +385,7 @@ sections:
 
       # Bedside Galit Light
       - type: tile
+        name: "גלית"
         entity: light.bedside_galit_bulb
         tap_action:
           action: toggle
@@ -387,6 +401,7 @@ sections:
         variables:
           ulm_card_heater_consumption_sensor: sensor.parents_bathroom_heater_power
           ulm_card_heater_counter_sensor: sensor.parents_bathroom_heater_time_left
+        name: "רחצה הורים"
         entity: switch.parents_bathroom_heater
         layout_options:
           grid_columns: 2
@@ -394,12 +409,14 @@ sections:
 
       # Bedroom Balcony Cover
       - type: tile
+        name: "הורים מרפסת"
         entity: cover.bedroom_balcony
         # features:
         #   - type: "cover-open-close"
 
       # Bedroom Window Cover
       - type: tile
+        name: "הורים חלון"
         entity: cover.bedroom_window
         # features:
         #   - type: "cover-open-close"
@@ -418,6 +435,7 @@ sections:
 
       # Ronen Room Light
       - type: tile
+        name: "רונן"
         entity: light.ronen_room
         tap_action:
           action: toggle
@@ -428,6 +446,7 @@ sections:
 
       # Ronen Led Strip
       - type: tile
+        name: "פס לד רונן"
         entity: light.ronen_led_strip
         tap_action:
           action: toggle
@@ -448,6 +467,7 @@ sections:
 
       # Ronen Room Cover
       - type: tile
+        name: "רונן"
         entity: cover.ronen_room
         # features:
         #   - type: "cover-open-close"        
@@ -466,6 +486,7 @@ sections:
 
       # Kfir Room Light
       - type: tile
+        name: "כפיר"
         entity: light.kfir_room
         tap_action:
           action: toggle
@@ -476,6 +497,7 @@ sections:
 
       # Kfir Led Strip
       - type: tile
+        name: "פס לד כפיר"
         entity: light.kfir_led_strip
         tap_action:
           action: toggle
@@ -496,6 +518,7 @@ sections:
 
       # Kfir Room Cover
       - type: tile
+        name: "כפיר"
         entity: cover.kfir_room
         # features:
         #   - type: "cover-open-close"
@@ -514,6 +537,7 @@ sections:
 
       # Basement Light
       - type: tile
+        name: "מרתף ראשי"
         entity: light.basement
         tap_action:
           action: toggle
@@ -535,6 +559,7 @@ sections:
       # Groot PC
       - type: 'custom:button-card'
         template: card_pc
+        name: "מחשב מרתף"
         entity: switch.groot_hass_agent
         variables:
           ulm_card_pc_memoryusage: 'sensor.groot_memoryusage'
@@ -551,6 +576,7 @@ sections:
 
       # Work Room Light
       - type: tile
+        name: "חדר עבודה"
         entity: light.work_room
         tap_action:
           action: toggle
@@ -562,6 +588,7 @@ sections:
       # Dimka PC
       - type: 'custom:button-card'
         template: card_pc
+        name: "מחשב ממ״ד"
         entity: switch.dimka_hass_agent
         variables:
           ulm_card_pc_memoryusage: 'sensor.dimka_memoryusage'
@@ -579,6 +606,7 @@ sections:
       # Printer
       - type: 'custom:button-card'
         template: card_printer
+        name: "מדפסת"
         entity: sensor.mfc_j650dw_status
         layout_options:
           grid_columns: 2

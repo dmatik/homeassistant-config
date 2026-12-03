@@ -57,7 +57,7 @@ browser_mod:
   #   - all
 
 lovelace:
-  mode: storage
+  #mode: storage
   #resource_mode: storage
   #resources: !include /config/resources.yaml
   dashboards:

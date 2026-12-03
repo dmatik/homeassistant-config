@@ -264,6 +264,7 @@ cards:
                 variables:
                   ulm_card_ac_entity: climate.living_room
                   ulm_card_ac_curr_temp_sensor: sensor.living_room_temperature_sensor_temperature
+                  x_ulm_card_ac_name: "[[[ return variables.ulm_living_room; ]]]"
 
               # Bedroom Climate
               - type: "custom:button-card"
@@ -271,6 +272,7 @@ cards:
                 variables:
                   ulm_card_ac_entity: climate.bedroom
                   ulm_card_ac_curr_temp_sensor: sensor.bedroom_temperature_sensor_temperature
+                  x_ulm_card_ac_name: "[[[ return variables.ulm_bedroom; ]]]"
 
               # Ronen Climate
               - type: "custom:button-card"
@@ -278,6 +280,7 @@ cards:
                 variables:
                   ulm_card_ac_entity: climate.ronen
                   ulm_card_ac_curr_temp_sensor: sensor.ronen_room_temperature_sensor_temperature
+                  x_ulm_card_ac_name: "[[[ return variables.ulm_ronen; ]]]"
 
               # Kfir Climate
               - type: "custom:button-card"
@@ -285,6 +288,7 @@ cards:
                 variables:
                   ulm_card_ac_entity: climate.kfir
                   ulm_card_ac_curr_temp_sensor: sensor.kfir_room_temperature_sensor_temperature
+                  x_ulm_card_ac_name: "[[[ return variables.ulm_kfir; ]]]"
 
               # Basement Climate
               - type: "custom:button-card"
@@ -292,9 +296,11 @@ cards:
                 variables:
                   ulm_card_ac_entity: climate.basement
                   ulm_card_ac_curr_temp_sensor: sensor.basement_temperature_sensor_temperature
+                  x_ulm_card_ac_name: "[[[ return variables.ulm_basement; ]]]"
 
               # Back Yard Cover
               - type: tile
+                name: "גינה"
                 entity: cover.back_yard
                 icon_tap_action:
                   action: more-info
@@ -303,6 +309,7 @@ cards:
 
               # Living Room Window Cover
               - type: tile
+                name: "חלון סלון"
                 entity: cover.living_room_window
                 icon_tap_action:
                   action: more-info
@@ -311,6 +318,7 @@ cards:
 
               # Kitchen Cover
               - type: tile
+                name: "מטבח"
                 entity: cover.kitchen
                 icon_tap_action:
                   action: more-info
@@ -399,6 +407,7 @@ cards:
             cards:
               # Living Room Light
               - type: button #tile
+                name: "סלון"
                 entity: light.living_room
                 tap_action:
                   action: toggle
@@ -416,6 +425,7 @@ cards:
 
               # Dining Light
               - type: button #tile
+                name: "פינת אוכל"
                 entity: light.dining
                 tap_action:
                   action: toggle
@@ -433,6 +443,7 @@ cards:
 
               # TV Wall Light
               - type: button #tile
+                name: "קיר טלוויזיה"
                 entity: light.living_room_tv_wall
                 tap_action:
                   action: toggle
@@ -450,6 +461,7 @@ cards:
 
               # Entrance Light
               - type: button #tile
+                name: "כניסה"
                 entity: light.entrance
                 tap_action:
                   action: toggle
@@ -522,6 +534,7 @@ cards:
 
               # Kitchen Bar Light
               - type: button #tile
+                name: "בר מטבח"
                 entity: light.kitchen_bar
                 tap_action:
                   action: toggle
@@ -539,6 +552,7 @@ cards:
 
               # Back Yard Light
               - type: button #tile
+                name: "גינה"
                 entity: light.back_yard
                 tap_action:
                   action: toggle
@@ -556,6 +570,7 @@ cards:
 
               # Hallway Light
               - type: button #tile
+                name: "מסדרון"
                 entity: light.hallway_stairs
                 tap_action:
                   action: toggle
@@ -573,6 +588,7 @@ cards:
 
               # Bedroom Light
               - type: button #tile
+                name: "הורים"
                 entity: light.bedroom
                 tap_action:
                   action: toggle
@@ -590,6 +606,7 @@ cards:
 
               # Bedside Dima Light
               - type: button #tile
+                name: "דימה"
                 entity: light.bedside_dima_bulb
                 tap_action:
                   action: toggle
@@ -608,6 +625,7 @@ cards:
               # Bedside Galit Light
               - type: button #tile
                 color: amber
+                name: "גלית"
                 entity: light.bedside_galit_bulb
                 tap_action:
                   action: toggle
@@ -625,6 +643,7 @@ cards:
 
               # Ronen Room Light
               - type: button #tile
+                name: "רונן"
                 entity: light.ronen_room
                 tap_action:
                   action: toggle
@@ -657,6 +676,7 @@ cards:
 
               # Kfir Room Light
               - type: button #tile
+                name: "כפיר"
                 entity: light.kfir_room
                 tap_action:
                   action: toggle
@@ -704,6 +724,7 @@ cards:
 
               # Basement Light
               - type: button #tile
+                name: "מרתף ראשי"
                 entity: light.basement
                 tap_action:
                   action: toggle
@@ -721,6 +742,7 @@ cards:
 
               # Work Room Light
               - type: button #tile
+                name: "חדר עבודה"
                 entity: light.work_room
                 tap_action:
                   action: toggle
@@ -766,13 +788,14 @@ cards:
                 cards:
                   # Switcher
                   - type: custom:switcher-boiler-card
+                    name: "דוד שמש"
                     entity: switch.switcher_touch_d54f
                     icon: ""
                     icon_sensor: sensor.boiler_temperature
                     color_thresholds: true
                     cold_threshold: 35
                     hot_threshold: 55
-                    time_left: sensor.switcher_kis_remaining_time_alt
+                    time_left: sensor.switcher_kis_remaining_time
                     sensor_1: sensor.switcher_touch_d54f_current
                     temp_resolution: 0
                     grid_options:
@@ -793,6 +816,7 @@ cards:
 
                       # Bathroom Heater
                       - type: button #tile
+                        name: "חדר רחצה"
                         entity: switch.bathroom_heater
                         tap_action:
                           action: toggle
@@ -840,6 +864,7 @@ cards:
 
               # Boiler Temperature
               - type: gauge
+                name: "מים בדוד"
                 entity: sensor.boiler_temperature
                 max: 90
                 min: 10

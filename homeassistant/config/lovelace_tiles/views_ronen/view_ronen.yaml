@@ -46,6 +46,7 @@ sections:
 
       # Ronen Room Light
       - type: tile
+        name: "רונן"
         entity: light.ronen_room
         tap_action:
           action: toggle
@@ -56,6 +57,7 @@ sections:
 
       # Ronen Led Strip
       - type: tile
+        name: "פס לד רונן"
         entity: light.ronen_led_strip
         tap_action:
           action: toggle
@@ -70,13 +72,14 @@ sections:
         variables:
           ulm_card_ac_entity: climate.ronen
           ulm_card_ac_curr_temp_sensor: sensor.ronen_room_temperature_sensor_temperature
-          #x_ulm_card_ac_name: "[[[ return variables.ulm_ronen; ]]]"
+          x_ulm_card_ac_name: "[[[ return variables.ulm_ronen; ]]]"
         layout_options:
           grid_columns: 2
           grid_rows: 2
 
       # Ronen Room Cover
       - type: tile
+        name: "רונן"
         entity: cover.ronen_room
         icon_tap_action:
           action: more-info
@@ -85,6 +88,7 @@ sections:
 
       # Switcher
       - type: custom:switcher-boiler-card
+        name: "דוד שמש"
         entity: switch.switcher_touch_d54f
         icon: ""
         icon_sensor: sensor.boiler_temperature

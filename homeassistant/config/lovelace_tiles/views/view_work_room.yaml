@@ -44,6 +44,7 @@ sections:
 
       # Work Room Light
       - type: tile
+        name: "חדר עבודה"
         entity: light.work_room
         tap_action:
           action: toggle
@@ -55,6 +56,7 @@ sections:
       # Dimka PC
       - type: 'custom:button-card'
         template: card_pc
+        name: "מחשב ממ״ד"
         entity: switch.dimka_hass_agent
         variables:
           #x_ulm_card_pc_name: "[[[ return variables.ulm_dimka_pc; ]]]"
@@ -73,6 +75,7 @@ sections:
       # Printer
       - type: 'custom:button-card'
         template: card_printer
+        name: "מדפסת"
         entity: sensor.dcp_j1200w_status
         variables:
           ulm_card_printer_black_ink_remaining: 'sensor.dcp_j1200w_black_ink_remaining'

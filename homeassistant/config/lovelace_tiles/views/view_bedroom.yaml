@@ -58,6 +58,7 @@ sections:
 
       # Bedroom Light
       - type: tile
+        name: "הורים"
         entity: light.bedroom
         tap_action:
           action: toggle
@@ -68,6 +69,7 @@ sections:
 
       # Bedroom Balcony Light
       - type: tile
+        name: "הורים מרפסת"
         entity: light.bedroom_balcony
         tap_action:
           action: toggle
@@ -78,6 +80,7 @@ sections:
 
       # Bedside Dima Light
       - type: tile
+        name: "דימה"
         entity: light.bedside_dima_bulb
         tap_action:
           action: toggle
@@ -88,6 +91,7 @@ sections:
 
       # Bedside Galit Light
       - type: tile
+        name: "גלית"
         entity: light.bedside_galit_bulb
         tap_action:
           action: toggle
@@ -102,13 +106,14 @@ sections:
         variables:
           ulm_card_ac_entity: climate.bedroom
           ulm_card_ac_curr_temp_sensor: sensor.bedroom_temperature_sensor_temperature
-          #x_ulm_card_ac_name: "[[[ return variables.ulm_bedroom; ]]]"
+          x_ulm_card_ac_name: "[[[ return variables.ulm_bedroom; ]]]"
         layout_options:
           grid_columns: 2
           grid_rows: 2
 
       # Bedroom Balcony Cover
       - type: tile
+        name: "הורים מרפסת"
         entity: cover.bedroom_balcony
         icon_tap_action:
           action: more-info
@@ -117,6 +122,7 @@ sections:
 
       # Bedroom Window Cover
       - type: tile
+        name: "הורים חלון"
         entity: cover.bedroom_window
         icon_tap_action:
           action: more-info
@@ -125,6 +131,7 @@ sections:
 
       # Bedroom Makup Cover
       - type: tile
+        name: "איפור"
         entity: cover.parents_makeup
         icon_tap_action:
           action: more-info
@@ -156,6 +163,7 @@ sections:
       # Parents Bathroom Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "רחצה הורים"
         entity: light.parents_bathroom_ceiling
         #name: "[[[ return variables.ulm_parents_bathroom; ]]]"
         variables:
@@ -182,6 +190,7 @@ sections:
       # Parents Bathroom Mirror Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "רחצה הורים מראה"
         entity: light.parents_bathroom_mirror
         #name: "[[[ return variables.ulm_parents_bathroom_mirror; ]]]"
         variables:
@@ -197,6 +206,7 @@ sections:
         variables:
           ulm_card_heater_consumption_sensor: sensor.parents_bathroom_heater_power
           ulm_card_heater_counter_sensor: sensor.parents_bathroom_heater_time_left
+        name: "רחצה הורים"
         entity: switch.parents_bathroom_heater
         #name: "[[[ return variables.ulm_parents_bathroom; ]]]"
         layout_options:
@@ -205,12 +215,14 @@ sections:
 
       # Parents Bathroom Left Sensor
       - type: tile
+        name: "רח' הור' שמאל"
         entity: binary_sensor.parents_bathroom_new_left_motion_sensor_occupancy
         icon_tap_action:
           action: more-info
 
       # Parents Bathroom Right Sensor
       - type: tile
+        name: "רחצה הור' ימין"
         entity: binary_sensor.parents_bathroom_new_right_motion_sensor_occupancy
         icon_tap_action:
           action: more-info

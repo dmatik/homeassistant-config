@@ -187,6 +187,7 @@ sections:
 
       # Switcher
       - type: custom:switcher-boiler-card
+        name: "דוד שמש"
         entity: switch.switcher_touch_d54f
         icon: ""
         icon_sensor: sensor.boiler_temperature
@@ -203,6 +204,7 @@ sections:
       # Bathroom Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "חדר רחצה"
         entity: light.bathroom_ceiling
         #name: "[[[ return variables.ulm_bathroom; ]]]"
         variables:
@@ -218,6 +220,7 @@ sections:
         variables:
           ulm_card_heater_consumption_sensor: sensor.bathroom_heater_power
           ulm_card_heater_counter_sensor: sensor.bathroom_heater_time_left
+        name: "חדר רחצה"
         entity: switch.bathroom_heater
         #name: "[[[ return variables.ulm_bathroom; ]]]"
         layout_options:
@@ -296,6 +299,7 @@ sections:
 
       # Bedroom Light
       - type: tile
+        name: "הורים"
         entity: light.bedroom
         tap_action:
           action: toggle
@@ -307,6 +311,7 @@ sections:
       # Parents Bathroom Light
       - type: 'custom:button-card'
         template: 'card_light_simple'
+        name: "רחצה הורים"
         entity: light.parents_bathroom_ceiling
         variables:
           ulm_card_light_counter_sensor: "sensor.parents_bathroom_light_time_left"
@@ -326,6 +331,7 @@ sections:
 
       # Bedside Dima Light
       - type: tile
+        name: "דימה"
         entity: light.bedside_dima_bulb
         tap_action:
           action: toggle
@@ -336,6 +342,7 @@ sections:
 
       # Bedside Galit Light
       - type: tile
+        name: "גלית"
         entity: light.bedside_galit_bulb
         tap_action:
           action: toggle
@@ -351,6 +358,7 @@ sections:
         variables:
           ulm_card_heater_consumption_sensor: sensor.parents_bathroom_heater_power
           ulm_card_heater_counter_sensor: sensor.parents_bathroom_heater_time_left
+        name: "רחצה הורים"
         entity: switch.parents_bathroom_heater
         layout_options:
           grid_columns: 2
@@ -358,6 +366,7 @@ sections:
 
       # Bedroom Balcony Cover
       - type: tile
+        name: "הורים מרפסת"
         entity: cover.bedroom_balcony
         icon_tap_action:
           action: more-info
@@ -366,6 +375,7 @@ sections:
 
       # Bedroom Window Cover
       - type: tile
+        name: "הורים חלון"
         entity: cover.bedroom_window
         icon_tap_action:
           action: more-info
@@ -434,6 +444,7 @@ sections:
 
       # Ronen Room Light
       - type: tile
+        name: "רונן"
         entity: light.ronen_room
         tap_action:
           action: toggle
@@ -444,6 +455,7 @@ sections:
 
       # Ronen Led Strip
       - type: tile
+        name: "פס לד רונן"
         entity: light.ronen_led_strip
         tap_action:
           action: toggle
@@ -464,6 +476,7 @@ sections:
 
       # Ronen Room Cover
       - type: tile
+        name: "רונן"
         entity: cover.ronen_room
         icon_tap_action:
           action: more-info
@@ -531,6 +544,7 @@ sections:
 
       # Kfir Room Light
       - type: tile
+        name: "כפיר"
         entity: light.kfir_room
         tap_action:
           action: toggle
@@ -541,6 +555,7 @@ sections:
 
       # Kfir Led Strip
       - type: tile
+        name: "פס לד כפיר"
         entity: light.kfir_led_strip
         tap_action:
           action: toggle
@@ -561,6 +576,7 @@ sections:
 
       # Kfir Room Cover
       - type: tile
+        name: "כפיר"
         entity: cover.kfir_room
         icon_tap_action:
           action: more-info

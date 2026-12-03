@@ -67,6 +67,7 @@ sections:
 
       # Kitchen Light
       - type: tile
+        name: "מטבח"
         entity: light.kitchen
         tap_action:
           action: toggle
@@ -91,6 +92,7 @@ sections:
 
       # Kitchen Bar Light
       - type: tile
+        name: "בר מטבח"
         entity: light.kitchen_bar
         tap_action:
           action: toggle
@@ -101,18 +103,21 @@ sections:
 
       # Kitchen Right
       - type: tile
+        name: "מטבח ימין"
         entity: binary_sensor.kitchen_right_motion_sensor_occupancy
         icon_tap_action:
           action: more-info
 
       # Kitchen Left
       - type: tile
+        name: "מטבח שמאל"
         entity: binary_sensor.kitchen_left_motion_sensor_occupancy
         icon_tap_action:
           action: more-info
 
       # Kitchen Cover
       - type: tile
+        name: "מטבח"
         entity: cover.kitchen
         icon_tap_action:
           action: more-info
@@ -135,6 +140,7 @@ sections:
 
       # Tami 4 Water Boil
       - type: tile
+        name: "מרתיח מים"
         entity: button.br_mym_boil_water
         hide_state: true  
         color: red

@@ -48,11 +48,13 @@ cards:
             cards:
               # Basement TV
               - type: tile
+                name: "טלויזה מרתף"
                 entity: media_player.basement_tv
 
               # Dimka PC
               - type: "custom:button-card"
                 template: card_pc
+                name: "מחשב ממ״ד"
                 entity: switch.dimka_hass_agent
                 variables:
                   #x_ulm_card_pc_name: "[[[ return variables.ulm_dimka_pc; ]]]"
@@ -68,6 +70,7 @@ cards:
               # Printer
               - type: "custom:button-card"
                 template: card_printer
+                name: "מדפסת"
                 entity: sensor.mfc_j650dw_status
                 # variables:
                 #   x_ulm_card_printer_name: "[[[ return variables.ulm_printer; ]]]"
@@ -96,6 +99,7 @@ cards:
             cards:
               # Basement Light
               - type: tile
+                name: "מרתף ראשי"
                 entity: light.basement
                 tap_action:
                   action: toggle
@@ -106,6 +110,7 @@ cards:
 
               # Basement 2 Light
               - type: tile
+                name: "מרתף אחסון"
                 entity: light.basement_2_light_1
                 tap_action:
                   action: toggle
@@ -116,6 +121,7 @@ cards:
 
               # Basement 3 Light
               - type: tile
+                name: "מרתף מחשב"
                 entity: light.basement_2_light_2
                 tap_action:
                   action: toggle
@@ -126,6 +132,7 @@ cards:
 
               # Basement Toys Light
               - type: tile
+                name: "מרתף צעצועים"
                 entity: light.basement_toys
                 tap_action:
                   action: toggle
@@ -136,6 +143,7 @@ cards:
 
               # Work Room Light
               - type: tile
+                name: "חדר עבודה"
                 entity: light.work_room
                 tap_action:
                   action: toggle

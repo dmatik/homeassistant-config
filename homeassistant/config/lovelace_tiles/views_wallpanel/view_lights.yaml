@@ -52,7 +52,8 @@ cards:
             cards:
 
               # Living Room Light
-              - type: tile
+              - type: button
+                name: "סלון"
                 entity: light.living_room
                 tap_action:
                   action: toggle
@@ -67,7 +68,8 @@ cards:
                   rows: 2                  
 
               # Dining Light
-              - type: tile
+              - type: button
+                name: "פינת אוכל"
                 entity: light.dining
                 tap_action:
                   action: toggle
@@ -82,7 +84,8 @@ cards:
                   rows: 2                   
 
               # TV Wall Light
-              - type: tile
+              - type: button
+                name: "קיר טלוויזיה"
                 entity: light.living_room_tv_wall
                 tap_action:
                   action: toggle
@@ -97,7 +100,8 @@ cards:
                   rows: 2                   
 
               # Stairs Light
-              - type: tile
+              - type: button
+                name: "מדרגות"
                 entity: light.stairs_ground_floor
                 tap_action:
                   action: toggle
@@ -113,6 +117,7 @@ cards:
 
               # Entrance Light
               - type: tile
+                name: "כניסה"
                 entity: light.entrance
                 tap_action:
                   action: toggle
@@ -127,7 +132,8 @@ cards:
                   rows: 2                                       
 
               # Guests Bathroom Light
-              - type: tile
+              - type: button
+                name: "שירותי אורחים"
                 entity: light.guests_bathroom
                 tap_action:
                   action: toggle
@@ -142,7 +148,8 @@ cards:
                   rows: 2          
 
               # Front Yard Light
-              - type: tile
+              - type: button
+                name: "גינה קדמית"
                 entity: light.front_yard
                 tap_action:
                   action: toggle
@@ -157,7 +164,8 @@ cards:
                   rows: 2                  
 
               # Back Yard Light
-              - type: tile
+              - type: button
+                name: "גינה"
                 entity: light.back_yard
                 tap_action:
                   action: toggle
@@ -185,7 +193,8 @@ cards:
             cards:
 
               # Kitchen Light
-              - type: tile
+              - type: button
+                name: "מטבח"
                 entity: light.kitchen
                 tap_action:
                   action: toggle
@@ -200,7 +209,8 @@ cards:
                   rows: 2                  
 
               # Kitchen Led Strip
-              - type: tile
+              - type: button
+                name: "פס לד מטבח"
                 entity: light.kitchen_led_strip
                 tap_action:
                   action: toggle
@@ -215,7 +225,8 @@ cards:
                   rows: 2
 
               # Kitchen Bar Light
-              - type: tile
+              - type: button
+                name: "בר מטבח"
                 entity: light.kitchen_bar
                 tap_action:
                   action: toggle
@@ -261,7 +272,8 @@ cards:
             cards:
 
               # Hallway Light
-              - type: tile
+              - type: button
+                name: "מסדרון"
                 entity: light.hallway_stairs
                 tap_action:
                   action: toggle
@@ -276,7 +288,8 @@ cards:
                   rows: 2                  
 
               # Bathroom Light
-              - type: tile
+              - type: button
+                name: "חדר רחצה"
                 entity: light.bathroom_ceiling
                 tap_action:
                   action: toggle
@@ -291,7 +304,8 @@ cards:
                   rows: 2                   
 
               # Bathroom Mirror Light
-              - type: tile
+              - type: button
+                name: "רחצה מראה"
                 entity: light.bathroom_mirror
                 tap_action:
                   action: toggle
@@ -306,7 +320,8 @@ cards:
                   rows: 2                    
 
               # Laundry Light
-              - type: tile
+              - type: button
+                name: "כביסה"
                 entity: light.laundry
                 tap_action:
                   action: toggle
@@ -333,7 +348,8 @@ cards:
             cards:
 
               # Bedroom Light
-              - type: tile
+              - type: button
+                name: "הורים"
                 entity: light.bedroom
                 tap_action:
                   action: toggle
@@ -348,7 +364,8 @@ cards:
                   rows: 2                    
 
               # Bedroom Balcony Light
-              - type: tile
+              - type: button
+                name: "הורים מרפסת"
                 entity: light.bedroom_balcony
                 tap_action:
                   action: toggle
@@ -363,7 +380,8 @@ cards:
                   rows: 2                    
 
               # Bedside Dima Light
-              - type: tile
+              - type: button
+                name: "דימה"
                 entity: light.bedside_dima_bulb
                 tap_action:
                   action: toggle
@@ -378,7 +396,8 @@ cards:
                   rows: 2                                                                  
 
               # Bedside Galit Light
-              - type: tile
+              - type: button
+                name: "גלית"
                 entity: light.bedside_galit_bulb
                 tap_action:
                   action: toggle
@@ -393,7 +412,8 @@ cards:
                   rows: 2                    
 
               # Parents Bathroom Light
-              - type: tile
+              - type: button
+                name: "רחצה הורים"
                 entity: light.parents_bathroom_ceiling
                 tap_action:
                   action: toggle
@@ -408,7 +428,8 @@ cards:
                   rows: 2                       
 
               # Parents Bathroom Mirror Light
-              - type: tile
+              - type: button
+                name: "רחצה הורים מראה"
                 entity: light.parents_bathroom_mirror
                 tap_action:
                   action: toggle
@@ -434,7 +455,8 @@ cards:
             cards:
 
               # Ronen Room Light
-              - type: tile
+              - type: button
+                name: "רונן"
                 entity: light.ronen_room
                 tap_action:
                   action: toggle
@@ -449,7 +471,8 @@ cards:
                   rows: 2                   
 
               # Ronen Led Strip
-              - type: tile
+              - type: button
+                name: "פס לד רונן"
                 entity: light.ronen_led_strip
                 tap_action:
                   action: toggle
@@ -475,7 +498,8 @@ cards:
             cards:
 
               # Kfir Room Light
-              - type: tile
+              - type: button
+                name: "כפיר"
                 entity: light.kfir_room
                 tap_action:
                   action: toggle
@@ -490,7 +514,8 @@ cards:
                   rows: 2                   
 
               # Kfir Led Strip
-              - type: tile
+              - type: button
+                name: "פס לד כפיר"
                 entity: light.kfir_led_strip
                 tap_action:
                   action: toggle
@@ -536,7 +561,8 @@ cards:
             cards:
 
               # Basement Light
-              - type: tile
+              - type: button
+                name: "מרתף ראשי"
                 entity: light.basement
                 tap_action:
                   action: toggle
@@ -551,7 +577,8 @@ cards:
                   rows: 2                   
 
               # Basement 2 Light
-              - type: tile
+              - type: button
+                name: "מרתף אחסון"
                 entity: light.basement_2_light_1
                 tap_action:
                   action: toggle
@@ -566,7 +593,8 @@ cards:
                   rows: 2                   
 
               # Basement 3 Light
-              - type: tile
+              - type: button
+                name: "מרתף מחשב"
                 entity: light.basement_2_light_2
                 tap_action:
                   action: toggle
@@ -581,7 +609,8 @@ cards:
                   rows: 2                   
 
               # Basement Toys Light
-              - type: tile
+              - type: button
+                name: "מרתף צעצועים"
                 entity: light.basement_toys
                 tap_action:
                   action: toggle
@@ -607,7 +636,8 @@ cards:
             cards:
 
               # Work Room Light
-              - type: tile
+              - type: button
+                name: "חדר עבודה"
                 entity: light.work_room
                 tap_action:
                   action: toggle

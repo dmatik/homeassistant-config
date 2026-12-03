@@ -2,36 +2,36 @@ template:
 
     sensor:
       # Remaining Time Alt
-      - name: "switcher_kis_remaining_time_alt"
-        unique_id: switcher_kis_remaining_time_alt
-        icon: mdi:timelapse
-        state: >-
-          {% if is_state("switch.switcher_touch_d54f", "off") or is_state("sensor.switcher_touch_d54f_remaining_time", "00:00:00") %}
-              --
-          {% else %}
-              {% set hour = states("sensor.switcher_touch_d54f_remaining_time").split(':')[0] %}
-              {% set min = states("sensor.switcher_touch_d54f_remaining_time").split(':')[1] %}
-              {% set sec = states("sensor.switcher_touch_d54f_remaining_time").split(':')[2] %}
-              {% set sec_int = sec|int %}
-              {% set min_int = min|int %}
-              {% set hour_int = hour|int %}
+      # - name: "switcher_kis_remaining_time_alt"
+      #   unique_id: switcher_kis_remaining_time_alt
+      #   icon: mdi:timelapse
+      #   state: >-
+      #     {% if is_state("switch.switcher_touch_d54f", "off") or is_state("sensor.switcher_touch_d54f_remaining_time", "00:00:00") %}
+      #         --
+      #     {% else %}
+      #         {% set hour = states("sensor.switcher_touch_d54f_remaining_time").split(':')[0] %}
+      #         {% set min = states("sensor.switcher_touch_d54f_remaining_time").split(':')[1] %}
+      #         {% set sec = states("sensor.switcher_touch_d54f_remaining_time").split(':')[2] %}
+      #         {% set sec_int = sec|int %}
+      #         {% set min_int = min|int %}
+      #         {% set hour_int = hour|int %}
 
-              {% if min_int > 0 %}
-                {% set min_int = min_int + 1 %}
-              {% endif %}
-              {% if min_int == 60 %}
-                {% set min_int = 0 %}
-                {% set hour_int = hour_int + 1 %}
-              {% endif %}
+      #         {% if min_int > 0 %}
+      #           {% set min_int = min_int + 1 %}
+      #         {% endif %}
+      #         {% if min_int == 60 %}
+      #           {% set min_int = 0 %}
+      #           {% set hour_int = hour_int + 1 %}
+      #         {% endif %}
 
-              {% if hour_int == 0 and min_int == 0 %}
-                  {{ sec_int }} שניות
-              {% elif hour_int == 0 %}
-                  {{ min_int }} דקות
-              {% else %}
-                  {{'%02d' % hour_int}}:{{'%02d' % min_int}}
-              {% endif %}
-          {% endif %}
+      #         {% if hour_int == 0 and min_int == 0 %}
+      #             {{ sec_int }} שניות
+      #         {% elif hour_int == 0 %}
+      #             {{ min_int }} דקות
+      #         {% else %}
+      #             {{'%02d' % hour_int}}:{{'%02d' % min_int}}
+      #         {% endif %}
+      #     {% endif %}
 
     #   # Time Left Short
     #   - name: "switcher_kis_time_left_short"
@@ -50,16 +50,63 @@ template:
     #       {% endif %}
 
       # Auto Off
-      - name: "switcher_kis_auto_off_time"
-        unique_id: switcher_kis_auto_off_time
+      # - name: "switcher_kis_auto_off_time"
+      #   unique_id: switcher_kis_auto_off_time
+      #   icon: mdi:av-timer
+      #   state: >-
+      #     {% if is_state("switch.switcher_touch_d54f", "off") or is_state("sensor.switcher_touch_d54f_remaining_time", "00:00:00") %}
+      #         off
+      #     {% else %}
+      #         {% set hour = states("sensor.switcher_touch_d54f_remaining_time").split(':')[0] %}
+      #         {% set min = states("sensor.switcher_touch_d54f_remaining_time").split(':')[1] %}
+      #         {% set sec = states("sensor.switcher_touch_d54f_remaining_time").split(':')[2] %}
+      #         {% set seconds = hour | int *3600 + min | int * 60 + sec | int * 1  %}
+      #         {{ ( now().timestamp() + seconds ) | timestamp_custom("%H:%M") }}
+      #     {% endif %}
+
+      # Shutdown Time (HH:MM)
+      - name: "switcher_kis_shutdown_time_short"
+        unique_id: switcher_kis_shutdown_time_short
         icon: mdi:av-timer
         state: >-
-          {% if is_state("switch.switcher_touch_d54f", "off") or is_state("sensor.switcher_touch_d54f_remaining_time", "00:00:00") %}
+          {% set dt = states('sensor.msdrvn_switcher_touch_d54f_shutdown_time') | as_datetime(default=none) %}
+          {% if dt is none %}
               off
           {% else %}
-              {% set hour = states("sensor.switcher_touch_d54f_remaining_time").split(':')[0] %}
-              {% set min = states("sensor.switcher_touch_d54f_remaining_time").split(':')[1] %}
-              {% set sec = states("sensor.switcher_touch_d54f_remaining_time").split(':')[2] %}
-              {% set seconds = hour | int *3600 + min | int * 60 + sec | int * 1  %}
-              {{ ( now().timestamp() + seconds ) | timestamp_custom("%H:%M") }}
+              {{ (dt | as_local).strftime('%H:%M') }}
+          {% endif %}
+
+      # Remaining Time (from shutdown_time)
+      - name: "switcher_kis_remaining_time"
+        unique_id: switcher_kis_remaining_time
+        icon: mdi:timelapse
+        state: >-
+          {% set dt = states('sensor.msdrvn_switcher_touch_d54f_shutdown_time') | as_datetime(default=none) %}
+          {% if dt is none %}
+              --
+          {% else %}
+              {% set rem = (dt - now()).total_seconds() | int %}
+              {% if rem <= 0 %}
+                  --
+              {% else %}
+                  {% set hour_int = rem // 3600 %}
+                  {% set min_int = (rem % 3600) // 60 %}
+                  {% set sec_int = rem % 60 %}
+
+                  {% if min_int > 0 %}
+                    {% set min_int = min_int + 1 %}
+                  {% endif %}
+                  {% if min_int == 60 %}
+                    {% set min_int = 0 %}
+                    {% set hour_int = hour_int + 1 %}
+                  {% endif %}
+
+                  {% if hour_int == 0 and min_int == 0 %}
+                      {{ sec_int }} שניות
+                  {% elif hour_int == 0 %}
+                      {{ min_int }} דקות
+                  {% else %}
+                      {{ '%02d' % hour_int }}:{{ '%02d' % min_int }}
+                  {% endif %}
+              {% endif %}
           {% endif %}

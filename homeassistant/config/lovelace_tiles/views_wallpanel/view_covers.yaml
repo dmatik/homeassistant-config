@@ -87,6 +87,7 @@ cards:
 
               # Back Yard Cover
               - type: tile
+                name: "גינה"
                 entity: cover.back_yard
                 icon_tap_action:
                   action: more-info
@@ -95,6 +96,7 @@ cards:
 
               # Living Room Window Cover
               - type: tile
+                name: "חלון סלון"
                 entity: cover.living_room_window
                 icon_tap_action:
                   action: more-info
@@ -103,6 +105,7 @@ cards:
 
               # Entrance Window Cover
               - type: tile
+                name: "חלון כניסה"
                 entity: cover.entrance_window
                 icon_tap_action:
                   action: more-info
@@ -111,6 +114,7 @@ cards:
 
               # Kitchen Cover
               - type: tile
+                name: "מטבח"
                 entity: cover.kitchen
                 icon_tap_action:
                   action: more-info
@@ -150,6 +154,7 @@ cards:
 
               # Bedroom Balcony Cover
               - type: tile
+                name: "הורים מרפסת"
                 entity: cover.bedroom_balcony
                 icon_tap_action:
                   action: more-info
@@ -158,6 +163,7 @@ cards:
 
               # Bedroom Window Cover
               - type: tile
+                name: "הורים חלון"
                 entity: cover.bedroom_window
                 icon_tap_action:
                   action: more-info
@@ -166,6 +172,7 @@ cards:
 
               # Bedroom Makup Cover
               - type: tile
+                name: "איפור"
                 entity: cover.parents_makeup
                 icon_tap_action:
                   action: more-info
@@ -186,6 +193,7 @@ cards:
 
               # Ronen Room Cover
               - type: tile
+                name: "רונן"
                 entity: cover.ronen_room
                 icon_tap_action:
                   action: more-info
@@ -194,6 +202,7 @@ cards:
 
               # Kfir Room Cover
               - type: tile
+                name: "כפיר"
                 entity: cover.kfir_room
                 icon_tap_action:
                   action: more-info
