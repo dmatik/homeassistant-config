@@ -1,39 +1,188 @@
-title: Covers
-icon: mdi:window-shutter
-path: covers
+title: תריסים
+path: tiles_covers
 visible: false
-#panel: true
-type: custom:grid-layout
-layout:
-  grid-template-columns: 1fr
-  grid-template-rows: auto
-  mediaquery:
-    "(min-width: 800px)":
-      grid-template-columns: 700px
+type: sections
+subview: true
+max_columns: 3
+
+header:
+  layout: center
+  badges_position: bottom
+  badges_wrap: scroll
   
-cards:
+badges:
 
-  # - type: custom:decluttering-card # Back
-  #   template: back_button
-
-  # - type: custom:decluttering-card
-  #   template: view_title
-  #   variables:
-  #     - title: Lights
-
-  - type: custom:decluttering-card
-    template: view_title_button
+  # Covers Chip
+  - type: 'custom:button-card'
+    template:
+      - 'chip_two_rows_covers'
     variables:
-      - title: Covers
-      - back_button: true
-
-  - !include /config/lovelace/cards/covers/card_covers_living_room.yaml
-
-  - type: custom:decluttering-card # Separator
-    template: separator
-    variables:
-      - height: 120
+      ulm_chip_icon_state_entity: sensor.covers_open_counter
 
 
+sections:
+
+  ############################################################################
+  #                                                                          #
+  #   Scenes                                                                 #
+  #                                                                          #
+  ############################################################################
+
+  - type: grid
+    title: תרחישים  
+    cards:
+
+      # Main Floor Covers
+      - type: 'custom:button-card'
+        template: card_scene_vertical
+        entity: scene.main_floor_covers
+        name: "[[[ return variables.ulm_covers; ]]]"
+        label: "[[[ return variables.ulm_main; ]]]"
+        icon: mdi:window-shutter
+        variables:
+          color: "purple"
+          x_confirmation_text: "[[[ return variables.ulm_main_floor_covers; ]]]"
+        layout_options:
+          grid_columns: 1
+          grid_rows: 2           
+
+      # # Main Floor Morning Covers
+      # - type: 'custom:button-card'
+      #   template: card_scene_vertical
+      #   entity: scene.main_floor_morning_covers
+      #   name: "[[[ return variables.ulm_covers; ]]]"
+      #   label: "[[[ return variables.ulm_morning; ]]]"
+      #   icon: mdi:window-shutter-open
+      #   variables:
+      #     color: "purple"
+      #     confirmation_text: "[[[ return variables.ulm_main_floor_morning_covers; ]]]"
+
+      # Movie time
+      - type: 'custom:button-card'
+        template: card_scene_vertical
+        entity: scene.movie_time
+        name: "[[[ return variables.ulm_movie; ]]]"
+        label: "[[[ return variables.ulm_scene; ]]]"
+        icon: mdi:movie-filter
+        variables:
+          color: "blue"
+          x_confirmation_text: "[[[ return variables.ulm_movie_scene; ]]]"
+        layout_options:
+          grid_columns: 1
+          grid_rows: 2 
 
 
+
+  ############################################################################
+  #                                                                          #
+  #   Main Floor                                                             #
+  #                                                                          #
+  ############################################################################
+
+  - type: grid
+    title: קומת קרקע  
+    cards:
+
+      # Back Yard Cover
+      - type: tile
+        name: "גינה"
+        entity: cover.back_yard
+        icon_tap_action:
+          action: more-info
+        features:
+          - type: "cover-open-close" 
+
+      # Living Room Window Cover
+      - type: tile
+        name: "חלון סלון"
+        entity: cover.living_room_window
+        icon_tap_action:
+          action: more-info
+        features:
+          - type: "cover-open-close" 
+
+      # Entrance Window Cover
+      - type: tile
+        name: "חלון כניסה"
+        entity: cover.entrance_window
+        icon_tap_action:
+          action: more-info
+        features:
+          - type: "cover-open-close"
+
+      # Kitchen Cover
+      - type: tile
+        name: "מטבח"
+        entity: cover.kitchen
+        icon_tap_action:
+          action: more-info
+        features:
+          - type: "cover-open-close"
+
+
+
+  ############################################################################
+  #                                                                          #
+  #   Bedroom                                                                #
+  #                                                                          #
+  ############################################################################
+
+  - type: grid
+    title: הורים
+    cards:
+
+      # Bedroom Balcony Cover
+      - type: tile
+        name: "הורים מרפסת"
+        entity: cover.bedroom_balcony
+        icon_tap_action:
+          action: more-info
+        features:
+          - type: "cover-open-close"
+
+      # Bedroom Window Cover
+      - type: tile
+        name: "הורים חלון"
+        entity: cover.bedroom_window
+        icon_tap_action:
+          action: more-info
+        features:
+          - type: "cover-open-close"                           
+
+      # Bedroom Makup Cover
+      - type: tile
+        name: "איפור"
+        entity: cover.parents_makeup
+        icon_tap_action:
+          action: more-info
+        features:
+          - type: "cover-open-close"                          
+
+
+  ############################################################################
+  #                                                                          #
+  #   Kids                                                                   #
+  #                                                                          #
+  ############################################################################
+
+  - type: grid
+    title: ילדים  
+    cards:
+
+      # Ronen Room Cover
+      - type: tile
+        name: "רונן"
+        entity: cover.ronen_room
+        icon_tap_action:
+          action: more-info
+        features:
+          - type: "cover-open-close" 
+
+      # Kfir Room Cover
+      - type: tile
+        name: "כפיר"
+        entity: cover.kfir_room
+        icon_tap_action:
+          action: more-info
+        features:
+          - type: "cover-open-close" 

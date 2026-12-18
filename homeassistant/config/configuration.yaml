@@ -68,9 +68,9 @@ lovelace:
       icon: mdi:home
       show_in_sidebar: true
       require_admin: false
-    lovelace-wallpanel-tiles:
+    lovelace-wallpanel:
       mode: yaml
-      filename: ui-wallpanel-tiles.yaml
+      filename: ui-wallpanel.yaml
       title: "Wall Panel"
       icon: mdi:view-dashboard
       show_in_sidebar: false

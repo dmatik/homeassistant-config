@@ -1,0 +1,15 @@
+Midnight Aurora:
+  modes:
+    dark:
+      # Gradient background: indigo glow top-left, teal glow bottom-right
+      lovelace-background: >-
+        radial-gradient(ellipse at 0% 0%, rgba(99, 91, 255, 0.35), transparent 55%),
+        radial-gradient(ellipse at 100% 100%, rgba(20, 184, 166, 0.25), transparent 55%),
+        linear-gradient(160deg, #0f1226 0%, #111a2e 50%, #0a1418 100%)
+        fixed
+
+      # Solid colors that blend with the gradient
+      primary-background-color: "#0f1226"
+      secondary-background-color: "#161b30"
+      app-header-background-color: "#0f1226"
+      sidebar-background-color: "#0d1020"

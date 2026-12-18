@@ -1,0 +1,33 @@
+card_kiosk_satellite_tile:
+  variables:
+    ulm_card_kiosk_satellite_name: '[[[ return variables.ulm_card_kiosk_satellite_name ]]]'
+    ulm_card_kiosk_satellite_plugged_in_entity: ''
+    ulm_card_kiosk_satellite_battery_entity: ''
+    ulm_card_kiosk_satellite_current_page_entity: ''
+    ulm_card_kiosk_satellite_load_start_url_entity: ''
+    ulm_card_kiosk_satellite_disable_kiosk_command: ''
+    ulm_card_kiosk_satellite_restart_app_entity: ''
+    ulm_card_kiosk_satellite_clear_cache_entity: ''
+    ulm_card_kiosk_satellite_screen_entity: ''
+    ulm_card_kiosk_satellite_screenshot_entity: ''
+    ulm_card_kiosk_satellite_camshot_entity: ''
+    ulm_card_kiosk_satellite_screensaver_active_entity: ''
+  template:
+    - 'icon_info_bg'
+    - 'teal_on'
+    - 'ulm_language_variables_EN'
+    - 'popup_kiosk_satellite'
+  name: '[[[ return variables.ulm_card_kiosk_satellite_name ]]]'
+  icon: 'mdi:view-dashboard'
+  label: |-
+    [[[ 
+      var plugged;
+      if (states[variables.ulm_card_kiosk_satellite_plugged_in_entity].state == 'on') {
+        plugged = "Charging";
+      } else {
+        plugged = "Not Charging";
+      }
+      return states[variables.ulm_card_kiosk_satellite_battery_entity].state + '% • ' + plugged;
+    ]]]
+
+

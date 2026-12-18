@@ -1,0 +1,433 @@
+title: אקלים
+path: tiles_climate
+visible: false
+type: masonry
+subview: true
+
+badges:
+
+  # Back Chip
+  - type: 'custom:button-card'
+    template:
+      - 'chip_back_new'
+    label: "למסך הבית"
+    variables:
+      ulm_chip_navigate_path: /lovelace-wallpanel/home
+
+  # Climate Chip
+  - type: 'custom:button-card'
+    template:
+      - 'chip_two_rows_climate'
+      #- 'chip_navigate_only'
+    variables:
+      #ulm_chip_temperature_low: sensor.lowest_temperature_home
+      #ulm_chip_temperature_high: sensor.highest_temperature_home
+      ulm_chip_temperature: sensor.highest_lowest_temperature_home_text  
+      ulm_chip_icon_state_entity: sensor.number_of_climate_entities_on 
+
+  # Air Quality Chip
+  - type: 'custom:button-card'
+    template:
+      - 'chip_icon_label_state'
+      - 'chip_air_polution_colors'
+      - 'chip_air_polution_icons'
+      - 'popup_chip_air_quality'
+    variables:
+      ulm_chip_icon_state_entity: sensor.waqi_ashdod_yshrl_dod
+      ulm_card_air_quality_green: 50
+      ulm_card_air_quality_yellow: 100
+
+
+cards:
+
+  ############################################################################
+  #                                                                          #
+  #   First Column                                                           #
+  #                                                                          #
+  ############################################################################
+
+  - type: horizontal-stack
+    cards:
+
+      - type: custom:button-card
+        template: card_blank
+
+      - type: vertical-stack
+        cards:
+
+          # Air Conditioning
+          - type: custom:button-card
+            template: title
+            name: "[[[ return variables.ulm_air_conditioning; ]]]"
+
+          - type: grid
+            #title: מיזוג אוויר
+            square: false
+            columns: 2
+            cards:        
+
+
+              # Living Room Climate
+              - type: custom:climate-tile-ext-card
+                entity: climate.living_room
+                name:
+                  type: entity
+                state_content:
+                  - state
+                  - temperature
+                vertical: false
+                icon_tap_action:
+                  action: more-info
+                features:
+                  - style: icons
+                    type: climate-hvac-modes
+                    hvac_modes:
+                      - heat
+                      - cool
+                      - 'off'
+                features_position: bottom
+                show_temperature_in_icon: true
+                temp_resolution: 0
+                temperature_sensor: sensor.living_room_temperature_sensor_temperature
+
+              # Bedroom Climate
+              - type: custom:climate-tile-ext-card
+                entity: climate.bedroom
+                name:
+                  type: entity
+                state_content:
+                  - state
+                  - temperature
+                vertical: false
+                icon_tap_action:
+                  action: more-info
+                features:
+                  - style: icons
+                    type: climate-hvac-modes
+                    hvac_modes:
+                      - heat
+                      - cool
+                      - 'off'
+                features_position: bottom
+                show_temperature_in_icon: true
+                temp_resolution: 0
+                temperature_sensor: sensor.bedroom_temperature_sensor_temperature
+
+              # Ronen Climate
+              - type: custom:climate-tile-ext-card
+                entity: climate.ronen
+                name:
+                  type: entity
+                state_content:
+                  - state
+                  - temperature
+                vertical: false
+                icon_tap_action:
+                  action: more-info
+                features:
+                  - style: icons
+                    type: climate-hvac-modes
+                    hvac_modes:
+                      - heat
+                      - cool
+                      - 'off'
+                features_position: bottom
+                show_temperature_in_icon: true
+                temp_resolution: 0
+                temperature_sensor: sensor.ronen_room_temperature_sensor_temperature
+
+              # Kfir Climate
+              - type: custom:climate-tile-ext-card
+                entity: climate.kfir
+                name:
+                  type: entity
+                state_content:
+                  - state
+                  - temperature
+                vertical: false
+                icon_tap_action:
+                  action: more-info
+                features:
+                  - style: icons
+                    type: climate-hvac-modes
+                    hvac_modes:
+                      - heat
+                      - cool
+                      - 'off'
+                features_position: bottom
+                show_temperature_in_icon: true
+                temp_resolution: 0
+                temperature_sensor: sensor.kfir_room_temperature_sensor_temperature
+
+              # Basement Climate
+              - type: custom:climate-tile-ext-card
+                entity: climate.basement
+                name:
+                  type: entity
+                state_content:
+                  - state
+                  - temperature
+                vertical: false
+                icon_tap_action:
+                  action: more-info
+                features:
+                  - style: icons
+                    type: climate-hvac-modes
+                    hvac_modes:
+                      - heat
+                      - cool
+                      - 'off'
+                features_position: bottom
+                show_temperature_in_icon: true
+                temp_resolution: 0
+                temperature_sensor: sensor.basement_temperature_sensor_temperature   
+
+
+              # # Living Room Climate
+              # - type: 'custom:button-card'
+              #   template: card_ac_buttons
+              #   variables:
+              #     ulm_card_ac_entity: climate.living_room
+              #     ulm_card_ac_curr_temp_sensor: sensor.living_room_temperature_sensor_temperature
+              #     x_ulm_card_ac_name: "[[[ return variables.ulm_living_room; ]]]"                     
+
+              # # Bedroom Climate
+              # - type: 'custom:button-card'
+              #   template: card_ac_buttons
+              #   variables:
+              #     ulm_card_ac_entity: climate.bedroom
+              #     ulm_card_ac_curr_temp_sensor: sensor.bedroom_temperature_sensor_temperature
+              #     x_ulm_card_ac_name: "[[[ return variables.ulm_bedroom; ]]]"
+
+              # # Ronen Climate
+              # - type: 'custom:button-card'
+              #   template: card_ac_buttons
+              #   variables:
+              #     ulm_card_ac_entity: climate.ronen
+              #     ulm_card_ac_curr_temp_sensor: sensor.ronen_room_temperature_sensor_temperature
+              #     x_ulm_card_ac_name: "[[[ return variables.ulm_ronen; ]]]"
+                  
+              # # Kfir Climate
+              # - type: 'custom:button-card'
+              #   template: card_ac_buttons
+              #   variables:
+              #     ulm_card_ac_entity: climate.kfir
+              #     ulm_card_ac_curr_temp_sensor: sensor.kfir_room_temperature_sensor_temperature
+              #     x_ulm_card_ac_name: "[[[ return variables.ulm_kfir; ]]]"
+
+              # # Basement Climate
+              # - type: 'custom:button-card'
+              #   template: card_ac_buttons
+              #   variables:
+              #     ulm_card_ac_entity: climate.basement
+              #     ulm_card_ac_curr_temp_sensor: sensor.basement_temperature_sensor_temperature
+              #     x_ulm_card_ac_name: "[[[ return variables.ulm_basement; ]]]"
+
+      - type: custom:button-card
+        template: card_blank
+
+
+
+  ############################################################################
+  #                                                                          #
+  #   Second Column                                                          #
+  #                                                                          #
+  ############################################################################
+
+  - type: horizontal-stack
+    cards:
+
+      - type: custom:button-card
+        template: card_blank
+
+      - type: vertical-stack
+        cards:
+
+          # Heating
+          - type: custom:button-card
+            template: title
+            name: "[[[ return variables.ulm_heating; ]]]"
+
+          - type: grid
+            #title: חימום
+            square: false
+            columns: 2
+            cards:
+
+              # Switcher
+              - type: custom:switcher-boiler-card
+                name: דוד שמש
+                entity: switch.switcher_touch_d54f
+                icon: mdi:water-boiler
+                icon_sensor: sensor.boiler_temperature
+                color_thresholds: true
+                cold_threshold: 35
+                hot_threshold: 55
+                temp_resolution: 0
+                timer_values:
+                  - '15'
+                  - '30'
+                  - '45'
+                  - '60'
+                shutdown_time_format: short
+                show_buttons: true
+                shutdown_time: sensor.msdrvn_switcher_touch_d54f_shutdown_time
+                auto_off: sensor.msdrvn_switcher_touch_d54f_auto_off
+                auto_off_time_format: short
+                current: sensor.switcher_touch_d54f_current
+                power: sensor.switcher_touch_d54f_power
+                on_state_content:
+                  - shutdown_time
+                  - current
+                grid_options:
+                  columns: 6
+                  rows: 2  
+
+              - type: horizontal-stack
+                cards:
+
+                  # # Bathroom Heater
+                  # - type: 'custom:button-card'
+                  #   template: 
+                  #     - "card_heater_with_timer"
+                  #   variables:
+                  #     ulm_card_heater_consumption_sensor: sensor.bathroom_heater_power
+                  #     ulm_card_heater_counter_sensor: sensor.bathroom_heater_time_left
+                  #   entity: switch.bathroom_heater
+                  #   name: "[[[ return variables.ulm_bathroom; ]]]"
+
+                  # Bathroom Heater
+                  - type: tile
+                    name: "חדר רחצה"
+                    entity: switch.bathroom_heater
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                    double_tap_action:
+                      action: more-info
+                    hide_state: true
+                    vertical: true
+                    grid_options:
+                      columns: 3
+                      rows: 2 
+
+                  # # Parents Bathroom Heater
+                  # - type: 'custom:button-card'
+                  #   template: 
+                  #     - "card_heater_with_timer"
+                  #   variables:
+                  #     ulm_card_heater_consumption_sensor: sensor.parents_bathroom_heater_power
+                  #     ulm_card_heater_counter_sensor: sensor.parents_bathroom_heater_time_left
+                  #   entity: switch.parents_bathroom_heater
+                  #   name: "[[[ return variables.ulm_parents_bathroom; ]]]"
+
+                  # Parents Bathroom Heater
+                  - type: tile
+                    name: "רחצה הורים"
+                    entity: switch.parents_bathroom_heater
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                    double_tap_action:
+                      action: more-info
+                    hide_state: true
+                    vertical: true
+                    grid_options:
+                      columns: 3
+                      rows: 2   
+
+          # Boiler Schedule Morning
+          - type: entities
+            entities:
+              - entity: input_datetime.boiler_morning_on
+                name: הדלקה
+              - entity: input_datetime.boiler_morning_off
+                name: כיבוי
+            title: דוד חשמלי בוקר
+
+          # Boiler Schedule Evening
+          - type: entities
+            entities:
+              - entity: input_datetime.boiler_evening_on
+                name: הדלקה
+              - entity: input_datetime.boiler_evening_off
+                name: כיבוי
+            title: דוד חשמלי ערב                  
+
+      - type: custom:button-card
+        template: card_blank
+
+
+
+  ############################################################################
+  #                                                                          #
+  #   Third Column                                                           #
+  #                                                                          #
+  ############################################################################
+
+  - type: horizontal-stack
+    cards:
+
+      - type: custom:button-card
+        template: card_blank
+
+      - type: vertical-stack
+        cards:
+
+          # Temperature
+          - type: custom:button-card
+            template: title
+            name: "[[[ return variables.ulm_temperature; ]]]"
+
+          - type: grid
+            #title: טמפרטורה
+            square: false
+            columns: 2
+            cards:
+
+              # Living Room Temperature
+              - type: sensor
+                name: "סלון"
+                entity: sensor.living_room_temperature_sensor_temperature
+                graph: line
+
+              # Kitchen Temperature
+              - type: sensor
+                name: "מטבח"
+                entity: sensor.kitchen_temperature_sensor_temperature
+                graph: line
+
+              # Bedroom Temperature
+              - type: sensor
+                name: "הורים"
+                entity: sensor.bedroom_temperature_sensor_temperature
+                graph: line
+
+              # Ronen Room Temperature
+              - type: sensor
+                name: "רונן"
+                entity: sensor.ronen_room_temperature_sensor_temperature
+                graph: line
+
+              # Kfir Room Temperature
+              - type: sensor
+                name: "כפיר"
+                entity: sensor.kfir_room_temperature_sensor_temperature
+                graph: line
+
+              # Basement Temperature
+              - type: sensor
+                name: "מרתף"
+                entity: sensor.basement_temperature_sensor_temperature
+                graph: line
+
+              # Work Room Temperature
+              - type: sensor
+                name: "חדר עבודה"
+                entity: sensor.work_room_temperature_sensor_temperature
+                graph: line
+
+      - type: custom:button-card
+        template: card_blank

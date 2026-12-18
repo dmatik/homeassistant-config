@@ -26,16 +26,16 @@
       from: "off"
       to: "on"
   action:
-    - wait_template: "{{ not is_state('sensor.switcher_kis_auto_off_time', 'off') }}"
+    - wait_template: "{{ not is_state('sensor.switcher_kis_shutdown_time_short', 'off') }}"
     # - service: notify.dimatelegram
     #   data_template:
     #     title: 'Boiler'
-    #     message: "ON\nAuto off {{ states('sensor.switcher_kis_auto_off_time') }}."
+    #     message: "ON\nAuto off {{ states('sensor.switcher_kis_shutdown_time_short') }}."
 
     - service: notify.mobile_app_iphonedima
       data:
         title: "Boiler"
-        message: "On until {{ states('sensor.switcher_kis_auto_off_time') }}"
+        message: "On until {{ states('sensor.switcher_kis_shutdown_time_short') }}"
         data:
           actions:
             - action: "SWITCHER_BOILER_OFF"
@@ -104,7 +104,7 @@
       from: "on"
       to: "off"
   action:
-    - wait_template: "{{ is_state('sensor.switcher_kis_auto_off_time', 'off') }}"
+    - wait_template: "{{ is_state('sensor.switcher_kis_shutdown_time_short', 'off') }}"
     # - service: notify.dimatelegram
     #   data_template:
     #     title: 'Boiler'

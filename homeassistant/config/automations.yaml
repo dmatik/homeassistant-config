@@ -32,9 +32,8 @@
         - sensor.ipadkfir_battery_level
         - sensor.galitphone_battery_level
         - sensor.iphoneronen_battery_level
-        - sensor.ipadminironen_battery_level
-        - sensor.iphonedima_watch_battery
         - sensor.iphonekfir_battery_level
+        - sensor.ipadronen_battery_level
       actions:
       - data:
           title: Battery Low
@@ -135,7 +134,7 @@
   actions:
   - data:
       title: Printer
-      message: Black ink is {{ states('sensor.mfc_j650dw_black_ink_remaining') }}%.
+      message: Black ink is {{ states('sensor.dcp_j1200w_black_ink_remaining') }}%.
     action: notify.persistent_notification
   mode: single
 - id: '1630056101296'
@@ -150,7 +149,7 @@
   actions:
   - data:
       title: Printer
-      message: Cyan ink is {{ states('sensor.mfc_j650dw_cyan_ink_remaining') }}%.
+      message: Cyan ink is {{ states('sensor.dcp_j1200w_cyan_ink_remaining') }}%.
     action: notify.persistent_notification
   mode: single
 - id: '1630056134351'
@@ -165,7 +164,7 @@
   actions:
   - data:
       title: Printer
-      message: Magenta ink is {{ states('sensor.mfc_j650dw_magenta_ink_remaining')
+      message: Magenta ink is {{ states('sensor.dcp_j1200w_magenta_ink_remaining')
         }}%.
     action: notify.persistent_notification
   mode: single
@@ -181,7 +180,7 @@
   actions:
   - data:
       title: Printer
-      message: Yellow ink is {{ states('sensor.mfc_j650dw_yellow_ink_remaining') }}%.
+      message: Yellow ink is {{ states('sensor.dcp_j1200w_yellow_ink_remaining') }}%.
     action: notify.persistent_notification
   mode: single
 - id: '1630059227890'
@@ -1085,16 +1084,6 @@
   - trigger: time
     at: 07:55:00
     id: 'off'
-  - trigger: numeric_state
-    entity_id:
-    - sensor.living_room_light_level_sensor_illuminance
-    for:
-      hours: 0
-      minutes: 2
-      seconds: 0
-    above: 25
-    id: 'off'
-    enabled: false
   conditions:
   - condition: time
     after: 06:30:00

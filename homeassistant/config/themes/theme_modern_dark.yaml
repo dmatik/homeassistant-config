@@ -1,0 +1,36 @@
+Modern Dark:
+  # ===== Main Colors =====
+  primary-color: "#4F8CFF"                    # Soft modern blue
+  accent-color: "#7C5CFF"                     # Soft purple accent
+  dark-primary-color: "#3A6FD8"
+  light-primary-color: "#6BA3FF"
+
+  # ===== Text =====
+  primary-text-color: "#F0F4FF"
+  secondary-text-color: "#A8B3D1"
+  text-primary-color: "#F0F4FF"
+  disabled-text-color: "#6B7594"
+
+  # ===== Backgrounds (the important part) =====
+  primary-background-color: "#0B0F1A"
+  secondary-background-color: "#121826"
+  lovelace-background: "linear-gradient(145deg, #0B0F1A 0%, #121A2F 40%, #1A1435 100%)"
+  
+  # Also styles Settings, History, Energy, etc.
+  ha-panel-background: "linear-gradient(145deg, #0B0F1A 0%, #121A2F 40%, #1A1435 100%) fixed"
+
+  # ===== Cards =====
+  card-background-color: "rgba(22, 28, 45, 0.85)"
+  ha-card-background: "rgba(22, 28, 45, 0.85)"
+  ha-card-border-radius: "16px"
+  ha-card-box-shadow: "0 8px 32px rgba(0, 0, 0, 0.35)"
+
+  # ===== Sidebar & Header =====
+  sidebar-background-color: "#0B0F1A"
+  app-header-background-color: "rgba(11, 15, 26, 0.85)"
+  app-header-text-color: "#F0F4FF"
+
+  # ===== Other polish =====
+  divider-color: "rgba(255, 255, 255, 0.08)"
+  state-icon-color: "#A8B3D1"
+  state-icon-active-color: "#4F8CFF"

@@ -1,42 +1,251 @@
-title: Bedroom
-icon: mdi:bed-empty
-path: bedroom
+title: הורים
+path: tiles_bedroom
 visible: false
-#panel: true
-type: custom:grid-layout
-layout:
-  grid-template-columns: 1fr
-  grid-template-rows: auto
-  mediaquery:
-    "(min-width: 800px)":
-      grid-template-columns: 700px
+type: sections
+subview: true
+max_columns: 3
+
+header:
+  layout: center
+  badges_position: bottom
+  badges_wrap: scroll
   
-cards:
+badges:
 
-  # - type: custom:decluttering-card # Back
-  #   template: back_button
-  #   variables:
-  #     - navigation_path: /lovelace/rooms/
+  # Temperature Chip
+  - type: entity
+    show_name: false
+    show_state: true
+    show_icon: true
+    icon: mdi:thermometer
+    color: red
+    entity: sensor.bedroom_temperature_sensor_temperature
 
-  # - type: custom:decluttering-card
-  #   template: view_title
-  #   variables:
-  #     - title: Bedroom
-
-  - type: custom:decluttering-card
-    template: view_title_button
+  # Lights Chip
+  - type: 'custom:button-card'
+    template:
+      - 'chip_two_rows_lights'
     variables:
-      - title: Bedroom
-      - back_button: true
-      - tap_action: 
-          action: navigate
-          navigation_path: '/lovelace/rooms/'
+      ulm_chip_icon_state_entity: sensor.lights_on_counter_bedroom
 
-  - !include /config/lovelace/cards/accessories/card_accessories_bedroom.yaml
+  # Covers Chip
+  - type: 'custom:button-card'
+    template:
+      - 'chip_two_rows_covers'
+    variables:
+      ulm_chip_icon_state_entity: sensor.covers_open_counter_bedroom
 
-  - type: custom:decluttering-card # Separator
-    template: separator
+  # Motion Chip
+  - type: 'custom:button-card'
+    template:
+      - 'chip_two_rows_motion'
+    variables:
+      ulm_chip_icon_state_entity: sensor.motion_sensors_detected_counter_bedroom
+
+
+sections:
+
+  ############################################################################
+  #                                                                          #
+  #   Bedroom                                                                #
+  #                                                                          #
+  ############################################################################
+
+  - type: grid
+    title: הורים  
+    cards:
+
+
+      # Bedroom Light
+      - type: tile
+        name: "הורים"
+        entity: light.bedroom
+        tap_action:
+          action: toggle
+        hold_action:
+          action: more-info
+        double_tap_action:
+          action: more-info
+
+      # Bedroom Balcony Light
+      - type: tile
+        name: "הורים מרפסת"
+        entity: light.bedroom_balcony
+        tap_action:
+          action: toggle
+        hold_action:
+          action: more-info
+        double_tap_action:
+          action: more-info
+
+      # Bedside Dima Light
+      - type: tile
+        name: "דימה"
+        entity: light.bedside_dima_bulb
+        tap_action:
+          action: toggle
+        hold_action:
+          action: more-info
+        double_tap_action:
+          action: more-info                                                
+
+      # Bedside Galit Light
+      - type: tile
+        name: "גלית"
+        entity: light.bedside_galit_bulb
+        tap_action:
+          action: toggle
+        hold_action:
+          action: more-info
+        double_tap_action:
+          action: more-info 
+
+      # Bedroom Climate
+      - type: custom:climate-tile-ext-card
+        entity: climate.bedroom
+        name:
+          type: entity
+        state_content:
+          - state
+          - temperature
+        vertical: false
+        icon_tap_action:
+          action: more-info
+        features:
+          - style: icons
+            type: climate-hvac-modes
+            hvac_modes:
+              - heat
+              - cool
+              - 'off'
+        features_position: bottom
+        show_temperature_in_icon: true
+        temp_resolution: 0
+        temperature_sensor: sensor.bedroom_temperature_sensor_temperature
+
+      # # Bedroom Climate
+      # - type: 'custom:button-card'
+      #   template: card_ac_buttons
+      #   variables:
+      #     ulm_card_ac_entity: climate.bedroom
+      #     ulm_card_ac_curr_temp_sensor: sensor.bedroom_temperature_sensor_temperature
+      #     x_ulm_card_ac_name: "[[[ return variables.ulm_bedroom; ]]]"
+      #   layout_options:
+      #     grid_columns: 2
+      #     grid_rows: 2
+
+      # Bedroom Balcony Cover
+      - type: tile
+        name: "הורים מרפסת"
+        entity: cover.bedroom_balcony
+        icon_tap_action:
+          action: more-info
+        features:
+          - type: "cover-open-close"
+
+      # Bedroom Window Cover
+      - type: tile
+        name: "הורים חלון"
+        entity: cover.bedroom_window
+        icon_tap_action:
+          action: more-info
+        features:
+          - type: "cover-open-close"                        
+
+      # Bedroom Makup Cover
+      - type: tile
+        name: "איפור"
+        entity: cover.parents_makeup
+        icon_tap_action:
+          action: more-info
+        features:
+          - type: "cover-open-close"
+
+
+      # Bedroom Radiator
+      # - type: 'custom:button-card'
+      #   template: card_power_outlet
+      #   variables:
+      #     ulm_card_power_outlet_consumption_sensor: sensor.bedroom_radiator_energy_power 
+      #   entity: switch.bedroom_radiator
+      #   name: Radiator
+      #   icon: mdi:radiator
 
 
 
+  ############################################################################
+  #                                                                          #
+  #   Parents Bathroom                                                       #
+  #                                                                          #
+  ############################################################################
 
+  - type: grid
+    title: רחצה הורים
+    cards:
+
+      # Parents Bathroom Light
+      - type: 'custom:button-card'
+        template: 'card_light_simple'
+        name: "רחצה הורים"
+        entity: light.parents_bathroom_ceiling
+        #name: "[[[ return variables.ulm_parents_bathroom; ]]]"
+        variables:
+          ulm_card_light_counter_sensor: "sensor.parents_bathroom_light_time_left"
+        layout_options:
+          grid_columns: 2
+          grid_rows: 1          
+
+      # - type: custom:timer-bar-card
+      #   entity: light.parents_bathroom_ceiling
+      #   invert: true
+      #   end_time:
+      #     entity: timer.parents_bathroom_light
+      #     attribute: finishes_at              
+      #   mushroom:
+      #     color: '#ffc107'
+      #   tap_action:
+      #     action: toggle
+      #   double_tap_action:
+      #     action: more-info
+      #   hold_action:
+      #     action: more-info
+
+      # Parents Bathroom Mirror Light
+      - type: 'custom:button-card'
+        template: 'card_light_simple'
+        name: "רחצה הורים מראה"
+        entity: light.parents_bathroom_mirror
+        #name: "[[[ return variables.ulm_parents_bathroom_mirror; ]]]"
+        variables:
+          ulm_card_light_counter_sensor: "sensor.parents_bathroom_light_time_left"
+        layout_options:
+          grid_columns: 2
+          grid_rows: 1          
+
+      # Parents Bathroom Heater
+      - type: 'custom:button-card'
+        template: 
+          - "card_heater_with_timer"
+        variables:
+          ulm_card_heater_consumption_sensor: sensor.parents_bathroom_heater_power
+          ulm_card_heater_counter_sensor: sensor.parents_bathroom_heater_time_left
+        name: "רחצה הורים"
+        entity: switch.parents_bathroom_heater
+        #name: "[[[ return variables.ulm_parents_bathroom; ]]]"
+        layout_options:
+          grid_columns: 2
+          grid_rows: 1        
+
+      # Parents Bathroom Left Sensor
+      - type: tile
+        name: "רח' הור' שמאל"
+        entity: binary_sensor.parents_bathroom_new_left_motion_sensor_occupancy
+        icon_tap_action:
+          action: more-info
+
+      # Parents Bathroom Right Sensor
+      - type: tile
+        name: "רחצה הור' ימין"
+        entity: binary_sensor.parents_bathroom_new_right_motion_sensor_occupancy
+        icon_tap_action:
+          action: more-info

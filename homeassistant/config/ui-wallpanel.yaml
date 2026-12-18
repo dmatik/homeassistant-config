@@ -1,19 +1,19 @@
 title: Wall Panel
 
-kiosk_mode:
-  kiosk: true
+# kiosk_mode:
+#   kiosk: true
 
-# decluttering_templates:
-#   !include_dir_merge_named /config/lovelace/decluttering_templates/
-
-# button_card_templates:
-#   !include_dir_merge_named /config/lovelace/button_card_templates/
-
-button_card_templates: !include_dir_merge_named lovelace_minimalist/templates/
+button_card_templates: !include_dir_merge_named lovelace/templates/
    
-background: var(--background-image)   
+#background: var(--background-image)
+
 views:
 
-    # Kiosk        
-    #- !include /config/lovelace/views/view_kiosk.yaml
-    - !include /config/lovelace_minimalist/views/view_kiosk.yaml
+    # Main
+    - !include /config/lovelace/views_wallpanel/view_home.yaml
+    - !include /config/lovelace/views_wallpanel/view_lights.yaml
+    - !include /config/lovelace/views_wallpanel/view_climate.yaml
+    - !include /config/lovelace/views_wallpanel/view_covers.yaml
+    - !include /config/lovelace/views_wallpanel/view_security.yaml
+    - !include /config/lovelace/views_wallpanel/view_presence.yaml
+    - !include /config/lovelace/views_wallpanel/view_media.yaml

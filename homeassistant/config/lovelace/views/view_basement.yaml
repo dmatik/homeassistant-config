@@ -1,0 +1,198 @@
+title: מרתף
+path: tiles_basement
+visible: false
+type: sections
+subview: true
+max_columns: 3
+
+header:
+  layout: center
+  badges_position: bottom
+  badges_wrap: scroll
+
+badges:
+  # Temperature Chip
+  - type: entity
+    show_name: false
+    show_state: true
+    show_icon: true
+    icon: mdi:thermometer
+    color: red
+    entity: sensor.basement_temperature_sensor_temperature
+
+  # Lights Chip
+  - type: "custom:button-card"
+    template:
+      - "chip_two_rows_lights"
+    variables:
+      ulm_chip_icon_state_entity: sensor.lights_on_counter_basement
+
+  # Motion Chip
+  - type: "custom:button-card"
+    template:
+      - "chip_two_rows_motion"
+    variables:
+      ulm_chip_icon_state_entity: sensor.motion_sensors_detected_counter_basement
+
+sections:
+  ############################################################################
+  #                                                                          #
+  #  Basement                                                                #
+  #                                                                          #
+  ############################################################################
+
+  - type: grid
+    title: מרתף
+    cards:
+      # Basement Light
+      - type: tile
+        name: "מרתף ראשי"
+        entity: light.basement
+        tap_action:
+          action: toggle
+        hold_action:
+          action: more-info
+        double_tap_action:
+          action: more-info
+
+      # Stairs Light
+      - type: tile
+        name: "מדרגות"
+        entity: light.stairs_ground_floor
+        tap_action:
+          action: toggle
+        hold_action:
+          action: more-info
+        double_tap_action:
+          action: more-info
+
+      # Basement 2 Light
+      - type: tile
+        name: "מרתף אחסון"
+        entity: light.basement_2_light_1
+        tap_action:
+          action: toggle
+        hold_action:
+          action: more-info
+        double_tap_action:
+          action: more-info
+
+      # Basement 3 Light
+      - type: tile
+        name: "מרתף מחשב"
+        entity: light.basement_2_light_2
+        tap_action:
+          action: toggle
+        hold_action:
+          action: more-info
+        double_tap_action:
+          action: more-info
+
+      # Basement Toys Light
+      - type: tile
+        name: "מרתף צעצועים"
+        entity: light.basement_toys
+        tap_action:
+          action: toggle
+        hold_action:
+          action: more-info
+        double_tap_action:
+          action: more-info
+
+      # Basement TV
+      - type: tile
+        name: "טלויזה מרתף"
+        entity: media_player.basement_tv
+        icon_tap_action:
+          action: more-info
+
+      # Apple TV Basement
+      - type: tile
+        name: "Apple TV מרתף"
+        entity: media_player.apple_tv_basement
+        icon_tap_action:
+          action: more-info
+
+      # Basement Climate
+      - type: custom:climate-tile-ext-card
+        entity: climate.basement
+        name:
+          type: entity
+        state_content:
+          - state
+          - temperature
+        vertical: false
+        icon_tap_action:
+          action: more-info
+        features:
+          - style: icons
+            type: climate-hvac-modes
+            hvac_modes:
+              - heat
+              - cool
+              - 'off'
+        features_position: bottom
+        show_temperature_in_icon: true
+        temp_resolution: 0
+        temperature_sensor: sensor.basement_temperature_sensor_temperature    
+
+      # # Basement Climate
+      # - type: "custom:button-card"
+      #   template: card_ac_buttons
+      #   variables:
+      #     ulm_card_ac_entity: climate.basement
+      #     ulm_card_ac_curr_temp_sensor: sensor.basement_temperature_sensor_temperature
+      #     x_ulm_card_ac_name: "[[[ return variables.ulm_basement; ]]]"
+      #   layout_options:
+      #     grid_columns: 2
+      #     grid_rows: 2
+
+      # Groot PC
+      - type: "custom:button-card"
+        template: card_pc
+        name: "מחשב מרתף"
+        entity: switch.groot_hass_agent
+        variables:
+          #x_ulm_card_pc_name: "[[[ return variables.ulm_groot_pc; ]]]"
+          ulm_card_pc_memoryusage: "sensor.groot_memoryusage"
+          ulm_card_pc_cpuload: "sensor.groot_cpuload"
+          ulm_card_pc_storage_1: "sensor.groot_disk_c_used_space"
+          ulm_card_pc_storage_2: "sensor.groot_disk_d_used_space"
+          ulm_card_pc_wake: "script.groot_wake"
+          ulm_card_pc_sleep: "script.groot_sleep"
+          ulm_card_pc_restart: "script.groot_restart"
+          ulm_card_pc_shutdown: "script.groot_shutdown"
+        layout_options:
+          grid_columns: 2
+          grid_rows: 1
+
+      # Basement Camera
+      - type: tile
+        name: "מרתף מצלמה"
+        entity: binary_sensor.basement_cell_motion_detection
+        icon_tap_action:
+          action: more-info
+
+      # Ulanzi Clock
+      - type: 'custom:button-card'
+        template: card_ulanzi_clock
+        name: "Ulanzi Clock"
+        entity: light.mrtp_ulanzi_basement_matrix
+        variables:
+          ulm_card_ulanzi_clock_entity: 'light.mrtp_ulanzi_basement_matrix'
+          ulm_card_ulanzi_clock_name: 'Ulanzi Clock'
+          ulm_card_ulanzi_clock_title: 'Basement Ulanzi Clock'
+          ulm_card_ulanzi_clock_current_app: 'sensor.mrtp_ulanzi_basement_current_app'
+          ulm_card_ulanzi_clock_version: 'sensor.mrtp_ulanzi_basement_version'
+          ulm_card_ulanzi_clock_battery: 'sensor.mrtp_ulanzi_basement_battery'
+          ulm_card_ulanzi_clock_temperature: 'sensor.mrtp_ulanzi_basement_temperature'
+          ulm_card_ulanzi_clock_wifi_strength: 'sensor.mrtp_ulanzi_basement_wifi_strength'
+          ulm_card_ulanzi_clock_next_app: 'button.mrtp_ulanzi_basement_next_app'
+          ulm_card_ulanzi_clock_previous_app: 'button.mrtp_ulanzi_basement_previous_app'
+          ulm_card_ulanzi_clock_transition: 'switch.mrtp_ulanzi_basement_transition'
+          ulm_card_ulanzi_clock_indicator_1: 'light.mrtp_ulanzi_basement_indicator_1'
+          ulm_card_ulanzi_clock_indicator_2: 'light.mrtp_ulanzi_basement_indicator_2'
+          ulm_card_ulanzi_clock_dismiss_notification: 'button.mrtp_ulanzi_basement_dismiss_notification'
+        layout_options:
+          grid_columns: 2
+          grid_rows: 1

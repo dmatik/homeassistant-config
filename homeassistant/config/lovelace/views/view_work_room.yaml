@@ -1,41 +1,87 @@
-title: Work Room
-icon: mdi:desktop-classic
-path: work_room
+title: חדר עבודה
+path: tiles_work_room
 visible: false
-#panel: true
-type: custom:grid-layout
-layout:
-  grid-template-columns: 1fr
-  grid-template-rows: auto
-  mediaquery:
-    "(min-width: 800px)":
-      grid-template-columns: 700px
+type: sections
+subview: true
+max_columns: 3
 
-cards:
+header:
+  layout: center
+  badges_position: bottom
+  badges_wrap: scroll
+  
+badges:
 
-  # - type: custom:decluttering-card # Back
-  #   template: back_button
-  #   variables:
-  #     - navigation_path: /lovelace/rooms/
-      
-  # - type: custom:decluttering-card
-  #   template: view_title
-  #   variables:
-  #     - title: Work Room
+  # Temperature Chip
+  - type: entity
+    show_name: false
+    show_state: true
+    show_icon: true
+    icon: mdi:thermometer
+    color: red
+    entity: sensor.work_room_temperature_sensor_temperature
 
-  - type: custom:decluttering-card
-    template: view_title_button
+  # Lights Chip
+  - type: 'custom:button-card'
+    template:
+      - 'chip_two_rows_lights'
     variables:
-      - title: Work Room
-      - back_button: true
-      - tap_action: 
-          action: navigate
-          navigation_path: '/lovelace/rooms/'
-
-  - !include /config/lovelace/cards/accessories/card_accessories_work_room.yaml
-
-  - type: custom:decluttering-card # Separator
-    template: separator
+      ulm_chip_icon_state_entity: sensor.lights_on_counter_work_room
 
 
 
+sections:
+
+  ############################################################################
+  #                                                                          #
+  #  Work Room                                                               #
+  #                                                                          #
+  ############################################################################
+
+  - type: grid
+    title: חדר עבודה  
+    cards:
+
+      # Work Room Light
+      - type: tile
+        name: "חדר עבודה"
+        entity: light.work_room
+        tap_action:
+          action: toggle
+        hold_action:
+          action: more-info
+        double_tap_action:
+          action: more-info
+
+      # Dimka PC
+      - type: 'custom:button-card'
+        template: card_pc
+        name: "מחשב ממ״ד"
+        entity: switch.dimka_hass_agent
+        variables:
+          #x_ulm_card_pc_name: "[[[ return variables.ulm_dimka_pc; ]]]"
+          ulm_card_pc_memoryusage: 'sensor.dimka_memoryusage'
+          ulm_card_pc_cpuload: 'sensor.dimka_cpuload'
+          ulm_card_pc_storage_1: 'sensor.dimka_disk_c_used_space'
+          ulm_card_pc_storage_2: 'sensor.dimka_disk_d_used_space'
+          ulm_card_pc_wake: 'script.dimka_wake'
+          ulm_card_pc_sleep: 'script.dimka_sleep'
+          ulm_card_pc_restart: 'script.dimka_restart'
+          ulm_card_pc_shutdown: 'script.dimka_shutdown'
+        layout_options:
+          grid_columns: 2
+          grid_rows: 1          
+          
+      # Printer
+      - type: 'custom:button-card'
+        template: card_printer
+        name: "מדפסת"
+        entity: sensor.dcp_j1200w_status
+        variables:
+          ulm_card_printer_black_ink_remaining: 'sensor.dcp_j1200w_black_ink_remaining'
+          ulm_card_printer_yellow_ink_remaining: 'sensor.dcp_j1200w_yellow_ink_remaining'
+          ulm_card_printer_magenta_ink_remaining: 'sensor.dcp_j1200w_magenta_ink_remaining'
+          ulm_card_printer_cyan_ink_remaining: 'sensor.dcp_j1200w_cyan_ink_remaining'
+        layout_options:
+          grid_columns: 2
+          grid_rows: 1      

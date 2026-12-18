@@ -1,0 +1,60 @@
+title: Wall Panel
+path: tiles_wallpanel
+visible: false
+type: sections
+subview: true
+max_columns: 3
+
+sections:
+
+  ############################################################################
+  #                                                                          #
+  #   Fully                                                                  #
+  #                                                                          #
+  ############################################################################
+
+  - type: grid
+    title: Wall Panel
+    cards:
+
+      # # Living Room Fully
+      # - type: 'custom:button-card'
+      #   template: card_fully
+      #   variables:
+      #     #ulm_card_fully_rest_sensor_entity: 'sensor.fully_living_room_device_info'
+      #     ulm_card_fully_current_page_entity: 'sensor.fully_living_room_current_page'
+      #     ulm_card_fully_battery_entity: 'sensor.fully_living_room_battery'
+      #     ulm_card_fully_plugged_in_entity: 'binary_sensor.fully_living_room_plugged_in'
+      #     ulm_card_fully_screen_entity: 'switch.fully_living_room_screen'
+      #     ulm_card_fully_load_start_url_entity: 'button.fully_living_room_load_start_url'
+      #     ulm_card_fully_name: 'Living Room Fully'
+      #     #ulm_card_fully_reload_url_command: 'rest_command.fully_living_room_load_url'
+      #     ulm_card_fully_disable_kiosk_command: 'rest_command.fully_living_room_disable_kiosk_mode'
+      #     ulm_card_fully_restart_app_command: 'rest_command.fully_living_room_restart_app'
+      #     ulm_card_fully_clear_cache_command: 'rest_command.fully_living_room_clear_cache'
+      #     ulm_card_fully_screenshot_image: 'image.fully_living_room_screenshot'
+      #     #ulm_card_fully_screenshot_command: 'script.fully_get_screenshot'
+      #     ulm_card_fully_camshot_image: 'camera.fully_living_room'
+      #     #ulm_card_fully_screen_on_command: 'rest_command.fully_living_room_screen_on'
+      #     #ulm_card_fully_screen_off_command: 'rest_command.fully_living_room_screen_off'
+
+      # Living Room Kiosk Satellite
+      - type: 'custom:button-card'
+        template: card_kiosk_satellite_tile
+        entity: 'binary_sensor.slvn_living_room_wallpanel_charging'
+        variables:
+          ulm_card_kiosk_satellite_current_page_entity: 'select.slvn_living_room_wallpanel_dashboard_view'
+          ulm_card_kiosk_satellite_battery_entity: 'sensor.slvn_living_room_wallpanel_battery'
+          ulm_card_kiosk_satellite_plugged_in_entity: 'binary_sensor.slvn_living_room_wallpanel_charging'
+          ulm_card_kiosk_satellite_screen_entity: 'light.slvn_living_room_wallpanel_screen'
+          ulm_card_kiosk_satellite_load_start_url_entity: 'button.slvn_living_room_wallpanel_reload_page'
+          ulm_card_kiosk_satellite_name: 'Living Room'
+          ulm_card_kiosk_satellite_ha_kiosk_mode_entity: 'switch.slvn_living_room_wallpanel_ha_kiosk_mode'
+          ulm_card_kiosk_satellite_restart_app_entity: 'button.slvn_living_room_wallpanel_restart_app'
+          ulm_card_kiosk_satellite_clear_cache_entity: 'button.slvn_living_room_wallpanel_clear_cache'
+          ulm_card_kiosk_satellite_screenshot_entity: 'camera.slvn_living_room_wallpanel_screenshot'
+          ulm_card_kiosk_satellite_camshot_entity: 'camera.slvn_living_room_wallpanel_camera'
+          ulm_card_kiosk_satellite_screensaver_active_entity: 'switch.slvn_living_room_wallpanel_screensaver_active'
+        layout_options:
+          grid_columns: 2
+          grid_rows: 1

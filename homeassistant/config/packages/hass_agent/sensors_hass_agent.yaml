@@ -40,9 +40,8 @@ template:
       - name: groot_disk_d_used_space
         unique_id: groot_disk_d_used_space
         icon: mdi:harddisk
-        unit_of_measurement: "%"
-        state: >
-          {{ state_attr('sensor.groot_storage_d', 'UsedSpacePercentage') }}
+        #unit_of_measurement: "%"
+        state: N/A
 
 
 

@@ -1,0 +1,195 @@
+title: רכב
+icon: mdi:car
+path: tiles_car
+type: sections
+max_columns: 3
+dense_section_placement: false
+
+header:
+  layout: responsive
+  badges_position: top
+  badges_wrap: wrap
+
+badges:
+
+  # Battery level
+  - type: entity
+    show_name: false
+    show_state: true
+    show_icon: true
+    entity: sensor.byd_atto_3_battery_level
+
+  # Plug
+  - type: entity
+    show_name: false
+    show_state: true
+    show_icon: true
+    entity: binary_sensor.byd_atto_3_plug
+
+  # Charging
+  - type: entity
+    show_name: false
+    show_state: true
+    show_icon: true
+    entity: binary_sensor.byd_atto_3_charging
+
+  # Battery power
+  - type: entity
+    show_name: false
+    show_state: true
+    show_icon: true
+    entity: sensor.byd_atto_3_battery_power       
+
+  # Cabin temperature
+  - type: entity
+    show_name: false
+    show_state: true
+    show_icon: true
+    entity: sensor.byd_atto_3_cabin_temperature
+
+  # Locked
+  - type: entity
+    show_name: false
+    show_state: true
+    show_icon: true
+    entity: binary_sensor.byd_atto_3_locked
+
+  # Doors
+  - type: entity
+    show_name: false
+    show_state: true
+    show_icon: true
+    entity: binary_sensor.byd_atto_3_doors
+
+  # Windows
+  - type: entity
+    show_name: false
+    show_state: true
+    show_icon: true
+    entity: binary_sensor.byd_atto_3_windows    
+
+  # Odometer
+  - type: entity
+    show_name: false
+    show_state: true
+    show_icon: true
+    entity: sensor.byd_atto_3_odometer
+
+
+sections:
+
+  ############################################################################
+  #                                                                          #
+  #   General                                                                #
+  #                                                                          #
+  ############################################################################
+
+  - type: grid
+    title: כללי
+    cards:
+
+      # Force poll
+      - type: tile
+        entity: button.byd_atto_3_force_poll
+        name:
+          type: entity
+        state_content: last_changed
+        vertical: false
+        features_position: bottom
+
+
+
+  ############################################################################
+  #                                                                          #
+  #   Climate                                                                #
+  #                                                                          #
+  ############################################################################
+
+  - type: grid
+    title: אקלים
+    cards:
+
+      # Climate
+      - type: custom:climate-tile-ext-card
+        entity: climate.byd_atto_3_climate
+        name:
+          type: entity
+        state_content:
+          - state
+          - temperature
+        vertical: false
+        icon_tap_action:
+          action: more-info
+        features_position: bottom
+        show_temperature_in_icon: true
+        temp_resolution: 0
+
+  # Driver seat heating
+      - type: tile
+        entity: select.byd_atto_3_driver_seat_heating
+        name:
+          type: entity
+        state_content: state
+        vertical: false
+        features:
+          - type: select-options
+        features_position: inline        
+
+      # Passenger seat heating
+      - type: tile
+        entity: select.byd_atto_3_passenger_seat_heating
+        name:
+          type: entity
+        state_content: state
+        vertical: false
+        features:
+          - type: select-options
+        features_position: inline       
+
+
+
+  ############################################################################
+  #                                                                          #
+  #   Tires                                                                  #
+  #                                                                          #
+  ############################################################################
+
+  - type: grid
+    title: מיזוג אוויר
+    cards:
+
+      # Front Right
+      - type: tile
+        entity: sensor.byd_atto_3_front_right_tire_pressure
+        name:
+          type: entity
+        state_content: state
+        vertical: false
+        features_position: bottom
+
+      # Front Left
+      - type: tile
+        entity: sensor.byd_atto_3_front_left_tire_pressure
+        name:
+          type: entity
+        state_content: state
+        vertical: false
+        features_position: bottom
+
+      # Rear Right
+      - type: tile
+        entity: sensor.byd_atto_3_rear_right_tire_pressure
+        name:
+          type: entity
+        state_content: state
+        vertical: false
+        features_position: bottom
+
+      # Rear Left
+      - type: tile
+        entity: sensor.byd_atto_3_rear_left_tire_pressure
+        name:
+          type: entity
+        state_content: state
+        vertical: false
+        features_position: bottom    
